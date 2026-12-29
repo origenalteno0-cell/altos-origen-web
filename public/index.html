@@ -340,7 +340,7 @@ html[data-v=fit] .cbar,html[data-v=fit] .fab{display:none!important}
     <h1 class="zh">Grandes resultados comienzan con <em>pequeños hábitos.</em></h1>
     <p>Nosotros preparamos tus porciones. Tú enfócate en tus objetivos.</p>
     <button type="button" class="zbtn" data-zgo="zs1">Prepara tu semana</button>
-    <div class="zacc"><button type="button" class="zbtn ghost" id="zpfo">Mi cuenta <span class="zcbp" id="zcbh">Cashback $0</span></button><span id="zrep" hidden><button type="button" class="zbtn ghost" id="zrepb">↻ Repetir mi último pedido</button></span></div>
+    <div class="zacc"><button type="button" class="zbtn ghost" id="zpfo">Mi cuenta</button><span id="zrep" hidden><button type="button" class="zbtn ghost" id="zrepb">↻ Repetir mi último pedido</button></span></div>
     <ul class="zben">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Porciones a tu medida</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="13" rx="3"/><path d="M4 10h16M9 3v3M15 3v3"/></svg>Proteínas listas para cocinar</li>
@@ -373,9 +373,8 @@ html[data-v=fit] .cbar,html[data-v=fit] .fab{display:none!important}
     <a href="https://wa.me/523334049756?text=Hola%2C%20mi%20nutri%C3%B3logo%20me%20dio%20un%20plan.%20%C2%BFMe%20ayudan%20a%20preparar%20mis%20porciones%3F%20Les%20env%C3%ADo%20mi%20plan%3A" target="_blank" rel="noopener">Enviar mi plan</a>
   </div>
   <div class="zinfo">
-    <div class="zcbk"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></svg>3% de cashback</h4><p>Regístrate en tu pedido y acumula el 3% de cada compra para usarlo en cortes: filete, rib eye, New York, top sirloin o picaña.</p></div>
     <div><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>¿Cuándo pedir?</h4><ul><li>Con al menos 24 horas de anticipación, o</li><li>Semanal: recibe tu semana todos los lunes.</li><li>Tepatitlán: 8:00 am a 3:00 pm. San José de Gracia: 5:00 pm (fines de semana 11:00 am).</li></ul></div>
-    <div><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v10H3z"/><path d="M3 11h18"/></svg>Pago y envío</h4><p>Te confirmamos el total, el costo de envío y las formas de pago por WhatsApp antes de preparar tu pedido.</p></div>
+    <div><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v10H3z"/><path d="M3 11h18"/></svg>Pago y envío</h4><ul><li>Transferencia o efectivo.</li><li>En el local también aceptamos tarjeta con terminal.</li><li>Te confirmamos el total y el costo de envío por WhatsApp antes de preparar tu pedido.</li></ul></div>
     <div><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7l14 10M19 7L5 17"/></svg>Cómo conservar</h4><ul><li>Refrigerador: res y cerdo, 3 a 5 días; pollo y molidas, 1 a 2 días.</li><li>Congelador: para mejor calidad, úsala dentro de 3 meses.</li><li>Descongela en el refrigerador, nunca a temperatura ambiente.</li><li><a href="https://www.tiktok.com/@altos.origen/video/7715998756906224903" target="_blank" rel="noopener">¿Por qué cambia de color la carne al vacío?</a></li></ul></div>
   </div>
   <div class="zend"><span>Imágenes ilustrativas · Gramajes en crudo.</span><a href="#menu">Ver menú completo</a></div>
@@ -406,7 +405,6 @@ html[data-v=fit] .cbar,html[data-v=fit] .fab{display:none!important}
     <h3 class="zh" id="zsmt">Tu semana</h3>
     <div id="zsl"></div>
     <div class="zstot"><span id="zsn"></span><b id="zstt">$0</b></div>
-    <div class="zsr" id="zsdisc" hidden style="border:0;padding:0;color:var(--zgd);font-weight:700"></div>
     <p class="zraw" style="margin:0">Total aproximado. Te confirmamos el importe final por WhatsApp.</p>
     <div class="zfm">
       <label for="zfn">Nombre<input id="zfn" autocomplete="name"></label>
@@ -419,8 +417,7 @@ html[data-v=fit] .cbar,html[data-v=fit] .fab{display:none!important}
       <label for="zfd" id="zfdw">Dirección<input id="zfd" autocomplete="street-address"></label>
       <label for="zfnu">Nutriólogo (opcional)<input id="zfnu" placeholder="Nombre de tu nutriólogo"></label>
       <label for="zfo">Notas<textarea id="zfo" placeholder="Ej. cortes delgados, sin grasa"></textarea></label>
-      <div class="zcbx" id="zcbw"></div>
-      <label class="zchk" for="zfsv"><input type="checkbox" id="zfsv" checked>Guardar mis datos y mi pedido para repetirlo y acumular cashback</label>
+      <label class="zchk" for="zfsv"><input type="checkbox" id="zfsv" checked>Guardar mis datos y mi pedido para repetirlo después</label>
       <div class="zferr" id="zferr"></div>
     </div>
     <a class="zbtn zwa" id="zwa" href="#" target="_blank" rel="noopener">Pedir mi semana por WhatsApp</a>
@@ -431,7 +428,6 @@ html[data-v=fit] .cbar,html[data-v=fit] .fab{display:none!important}
   <button type="button" class="zx" data-zclose aria-label="Cerrar">✕</button>
   <div class="zpfb">
     <h3 class="zh" id="zpft">Mi cuenta</h3>
-    <div class="zbal"><span>Tu cashback para cortes</span><b id="zpcb">$0</b><span id="zpcbn">Acumulas el 3% de cada pedido.</span></div>
     <div class="zfm">
       <label for="zpn">Nombre<input id="zpn" autocomplete="name"></label>
       <label for="zpt">WhatsApp<input id="zpt" type="tel" inputmode="tel" autocomplete="tel" placeholder="10 dígitos"></label>
@@ -442,7 +438,7 @@ html[data-v=fit] .cbar,html[data-v=fit] .fab{display:none!important}
     <button type="button" class="zbtn" id="zpsave">Guardar mis datos</button>
     <span class="zlab" style="margin:6px 0 0">Mis pedidos</span>
     <div id="zphist" style="display:grid;gap:8px"></div>
-    <p class="zraw" style="margin:0">Tus datos, pedidos y cashback se guardan en este teléfono. Confirmamos tu saldo de cashback por WhatsApp al usarlo.</p>
+    <p class="zraw" style="margin:0">Tus datos y pedidos se guardan en este teléfono.</p>
     <button type="button" class="zclr" id="zpdel">Borrar mis datos de este teléfono</button>
   </div>
 </div></div>
@@ -1176,55 +1172,37 @@ function zrender(bump){
  zsum();
 }
 function zfeno(){const v=$z('zfe').value;$z('zfdw').hidden=v.startsWith('Recoger');$z('zfeno').textContent=v.includes('San José')?'En San José de Gracia entregamos a domicilio de lunes a viernes después de las 5:00 pm, y sábado y domingo a las 11:00 am (pide antes de las 9:00 am o un día antes).':v.includes('Tepatitlán')?'En Tepatitlán entregamos a domicilio todos los días, de 8:00 am a 3:00 pm.':'Puedes recoger tu pedido de 7:30 am a 4:00 pm.'}
-const ZCB=0.03;
 let pf=zls('ao-fit-profile',{});if(typeof pf!=='object'||!pf)pf={};
 let hist=zls('ao-fit-hist',[]);if(!Array.isArray(hist))hist=[];
-let cbk=zls('ao-fit-cb',{bal:0,mov:[]});if(!cbk||typeof cbk.bal!=='number')cbk={bal:0,mov:[]};
 if(!hist.length){const ol=(zls('ao-fit-last',[])||[]).filter(zok);if(ol.length)hist=[{at:Date.now(),lines:ol,total:0}]}
 const zpad=n=>String(n).padStart(2,'0');
 const zymd=d=>d.getFullYear()+'-'+zpad(d.getMonth()+1)+'-'+zpad(d.getDate());
 const zfmtd=ymd=>{const[y,m,d]=ymd.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})};
 function zmin(){const t=new Date(Date.now()+864e5);if(t.getHours()>=15)t.setDate(t.getDate()+1);t.setHours(0,0,0,0);return t}
 function zmon(){const t=zmin();while(t.getDay()!==1)t.setDate(t.getDate()+1);return zymd(t)}
-let zuse=false;
-const zcutsub=()=>zr2(wk.filter(l=>ZP[l.id].cut).reduce((a,l)=>a+(lsub(l)||0),0));
-const zdisc=()=>zuse?Math.min(cbk.bal,zcutsub()):0;
-const zpay=()=>zr2(ztotal()-zdisc());
-const zearn=()=>zr2(zpay()*ZCB);
+const zpay=()=>ztotal();
 function zwhen(){const w=$z('zfw').value;if(w==='lunes')return{ok:true,t:'Pedido semanal, todos los lunes (primera entrega: '+zfmtd(zmon())+')'};const v=$z('zfdt').value;if(!v)return{ok:false,e:'Elige la fecha de entrega.'};if(v<zymd(zmin()))return{ok:false,e:'Necesitamos al menos 24 horas: elige a partir del '+zfmtd(zymd(zmin()))+'.'};return{ok:true,t:'Una sola vez, el '+zfmtd(v)}}
 function zmsgtxt(){
  const g=i=>$z(i).value.trim();
  let t='Hola, quiero pedir mi semana Fácil Fit:\n\n';
  wk.forEach(l=>{const o=ZP[l.id];if(o.u){t+=`• ${o.n}\n   ${zuq(o,l.q)} · ${zmo(o.p)} c/u · Subtotal ${zmo(lsub(l))}\n`;return}t+=`• ${o.n}${l.pr?' ('+l.pr+')':''}\n   ${l.q} ${o.cut?(l.q===1?'pieza':'piezas'):(l.q===1?'porción':'porciones')} de ${l.g} g · ${zkg(l.g*l.q)} · ${zvac(l.g)?'Empacado individual al vacío':'Porción individual'}\n   ${lpp(l)==null?'Precio por confirmar':money(lpp(l))+' c/u · Subtotal '+money(lsub(l))}\n`});
  const G=zgrams();t+=`\nTotal: ${zcount()}${G?' · '+zkg(G):''} · ${money(ztotal())} (aprox.)${ztbd()?' + productos con precio por confirmar':''}\n`;
- const d=zdisc();if(d>0)t+=`Cashback usado en cortes: -${money(d)} (saldo antes: ${money(cbk.bal)})\nTotal a pagar: ${money(zpay())} (aprox.)\n`;
  if(G)t+='Gramajes en crudo.\n';if(wk.some(l=>ZP[l.id].cut))t+='Cortes en piezas de 250 a 350 g: el peso y el precio pueden variar.\n';
  const w=zwhen();if(w.ok)t+=`\nCuándo: ${w.t}`;
  if(g('zfn'))t+=`\nNombre: ${g('zfn')}`;if(g('zft'))t+=`\nWhatsApp: ${g('zft')}`;t+=`\nEntrega: ${$z('zfe').value}`;if(g('zfd')&&!$z('zfdw').hidden)t+=`\nDirección: ${g('zfd')}`;if(g('zfnu'))t+=`\nNutriólogo: ${g('zfnu')}`;if(g('zfo'))t+=`\nNotas: ${g('zfo')}`;
- if($z('zfsv').checked&&g('zfn'))t+=`\nCashback que gano con este pedido (3%): ${money(zearn())}`;
  return t;
 }
 function zsum(){
  $z('zsl').innerHTML=wk.map(l=>{const o=ZP[l.id];return `<div class="zsr"><div>${esc(o.n)}${l.pr?' · '+esc(l.pr):''}<small>${o.u?zuq(o,l.q):`${l.q} × ${l.g} g · ${zkg(l.g*l.q)} · ${zvac(l.g)?'Al vacío':'Porción individual'}`}</small></div><b>${zmo(lsub(l))}</b></div>`}).join('');
- const cs=zcutsub();if(!(cbk.bal>0&&cs>0))zuse=false;
- const d=zdisc();
  $z('zsn').textContent=zcount()+(zgrams()?' · '+zkg(zgrams()):'');$z('zstt').textContent=money(zpay())+(ztbd()?' + por confirmar':'');
- $z('zsdisc').hidden=!(d>0);$z('zsdisc').textContent=d>0?`Cashback aplicado en cortes: -${money(d)}`:'';
- let cb='';
- if(cbk.bal>0)cb+=cs>0?`<label for="zcbu"><input type="checkbox" id="zcbu"${zuse?' checked':''}>Usar mi cashback (${money(cbk.bal)}) en los cortes</label>`:`<span>Tienes ${money(cbk.bal)} de cashback. Agrega un corte (filete, rib eye, New York, top sirloin o picaña) para usarlo.</span>`;
- cb+=`<small>${$z('zfsv').checked?'Con este pedido ganas '+money(zearn())+' de cashback (3%).':'Marca “Guardar mis datos” para ganar el 3% de cashback.'}</small>`;
- $z('zcbw').innerHTML=cb;
  const w=$z('zfw').value;$z('zfdtw').hidden=w!=='fecha';$z('zfdt').min=zymd(zmin());
  $z('zfwn').textContent=w==='lunes'?'Recibe tu semana cada lunes. Primera entrega: '+zfmtd(zmon())+'.':'Pedimos al menos 24 horas de anticipación. Primera fecha disponible: '+zfmtd(zymd(zmin()))+'.';
  $z('zferr').textContent='';
  zfeno();$z('zwa').href='https://wa.me/523334049756?text='+encodeURIComponent(zmsgtxt());
 }
 function zprefill(){[['zfn','n'],['zft','t'],['zfd','d'],['zfnu','nu']].forEach(([i,k])=>{if(!$z(i).value&&pf[k])$z(i).value=pf[k]});if(pf.e&&!zprefill.done)$z('zfe').value=pf.e;zprefill.done=1}
-function zhead(){$z('zcbh').textContent='Cashback '+money(cbk.bal)}
 function zpfrender(){
  $z('zpn').value=pf.n||'';$z('zpt').value=pf.t||'';$z('zpd').value=pf.d||'';$z('zpnu').value=pf.nu||'';if(pf.e)$z('zpe').value=pf.e;
- $z('zpcb').textContent=money(cbk.bal);
- $z('zpcbn').textContent=cbk.mov.length?cbk.mov.slice(0,3).map(m=>`${new Date(m.at).toLocaleDateString('es-MX',{day:'numeric',month:'short'})}: ${m.v>=0?'+':''}${money(m.v)}`).join(' · '):'Acumulas el 3% de cada pedido para usarlo en cortes.';
  $z('zphist').innerHTML=hist.length?hist.map((h,i)=>{const P=h.lines.filter(l=>ZP[l.id]&&!ZP[l.id].u).reduce((a,l)=>a+l.q,0);return `<div class="zhi"><div><b>${new Date(h.at).toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'})}</b><small>${P} porciones · ${h.lines.length} productos${h.total?' · '+money(h.total):''}</small></div><button type="button" data-zh="${i}">Repetir</button></div>`}).join(''):'<p class="zraw" style="margin:0">Aún no tienes pedidos guardados.</p>';
 }
 function zmerge(lines){lines.filter(zok).forEach(nl=>{const i=wk.findIndex(l=>l.id===nl.id&&l.g===nl.g&&l.pr===nl.pr);if(i>=0)wk[i].q=Math.min(99,wk[i].q+nl.q);else wk.push({...nl})});zsave();zrender(true)}
@@ -1236,7 +1214,6 @@ const ZEX=[
 $z('zexs').innerHTML=ZEX.map((x,i)=>`<button type="button" data-zex="${i}">${esc(x.t)} · ${x.l.reduce((a,l)=>a+l[2],0)} porciones</button>`).join('');
 $z('zqg').innerHTML=[120,150,180,200,250].map(g=>`<button type="button" data-zqg="${g}">${g} g</button>`).join('');
 if(new Date()>=new Date(2027,2,1))$z('zkt').textContent='Fácil Fit · Tu semana, lista';
-zhead();
 
 /* Hojas y avisos */
 let zprev=null;
@@ -1264,24 +1241,23 @@ zf.addEventListener('click',e=>{
  if(D.zex){zmerge(ZEX[+D.zex].l.map(([id,g,q,pr])=>({id,g,q,pr})));ztoast('Ejemplo agregado: ajústalo con Editar');$z('zs3').scrollIntoView({behavior:reduce?'auto':'smooth'});return}
  if(b.id==='zpfo'){zpfrender();zshow('zpf',true);return}
  if(b.id==='zpsave'){pf={n:$z('zpn').value.trim(),t:$z('zpt').value.trim(),d:$z('zpd').value.trim(),nu:$z('zpnu').value.trim(),e:$z('zpe').value};zss('ao-fit-profile',pf);[['zfn','n'],['zft','t'],['zfd','d'],['zfnu','nu']].forEach(([i,k])=>$z(i).value=pf[k]||'');$z('zfe').value=pf.e;ztoast('Datos guardados');zshow('zpf',false);return}
- if(b.id==='zpdel'){if(!confirm('¿Borrar tus datos, pedidos guardados y cashback de este teléfono?'))return;pf={};hist=[];cbk={bal:0,mov:[]};['ao-fit-profile','ao-fit-hist','ao-fit-cb','ao-fit-last'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});zhead();zpfrender();zrender();ztoast('Datos borrados');return}
+ if(b.id==='zpdel'){if(!confirm('¿Borrar tus datos y pedidos guardados de este teléfono?'))return;pf={};hist=[];['ao-fit-profile','ao-fit-hist','ao-fit-cb','ao-fit-last'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});zpfrender();zrender();ztoast('Datos borrados');return}
  if(D.zh){const h=hist[+D.zh];if(!h)return;zmerge(h.lines);zshow('zpf',false);ztoast('Agregamos ese pedido a tu semana');$z('zs3').scrollIntoView({behavior:reduce?'auto':'smooth'});return}
  if(b.id==='zrepb'){const last=(zls('ao-fit-last',[])||[]).filter(zok);if(!last.length)return;last.forEach(nl=>{const i=wk.findIndex(l=>l.id===nl.id&&l.g===nl.g&&l.pr===nl.pr);if(i>=0)wk[i].q=Math.min(99,wk[i].q+nl.q);else wk.push({...nl})});zsave();zrender(true);ztoast('Agregamos tu último pedido');$z('zs3').scrollIntoView({behavior:reduce?'auto':'smooth'});return}
 });
 document.querySelectorAll('.zsh').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)zshow(s.id,false)}));
 addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.zsh.open').forEach(s=>zshow(s.id,false));if(e.key==='Enter'&&e.target.id==='zg'&&!$z('zadd').disabled){e.preventDefault();zadd()}});
 $z('zg').addEventListener('input',zcalc);
-['zfn','zft','zfe','zfd','zfo','zfnu','zfw','zfdt'].forEach(i=>$z(i).addEventListener('input',zsum));['zfw','zfdt','zfsv','zfe'].forEach(i=>$z(i).addEventListener('change',zsum));$z('zcbw').addEventListener('change',e=>{if(e.target.id==='zcbu'){zuse=e.target.checked;zsum()}});
+['zfn','zft','zfe','zfd','zfo','zfnu','zfw','zfdt'].forEach(i=>$z(i).addEventListener('input',zsum));['zfw','zfdt','zfsv','zfe'].forEach(i=>$z(i).addEventListener('change',zsum));try{localStorage.removeItem('ao-fit-cb')}catch(e){}
 $z('zwa').addEventListener('click',e=>{
  if(!wk.length){e.preventDefault();return}
  const w=zwhen(),need=[];if(!w.ok)need.push(w.e);if(!$z('zfn').value.trim())need.push('Escribe tu nombre.');if(!$z('zfdw').hidden&&!$z('zfd').value.trim())need.push('Escribe tu dirección.');
  if(need.length){e.preventDefault();$z('zferr').textContent=need.join(' ');return}
  zsum();
- const lines=wk.map(l=>({...l})),used=zdisc(),save=$z('zfsv').checked,earn=save?zearn():0,now=Date.now();
+ const lines=wk.map(l=>({...l})),save=$z('zfsv').checked,now=Date.now();
  zss('ao-fit-last',lines);
  if(save){pf={n:$z('zfn').value.trim(),t:$z('zft').value.trim(),d:$z('zfd').value.trim(),nu:$z('zfnu').value.trim(),e:$z('zfe').value};zss('ao-fit-profile',pf);hist.unshift({at:now,lines,total:zpay()});hist=hist.slice(0,8);zss('ao-fit-hist',hist)}
- if(used>0||earn>0){cbk.bal=zr2(cbk.bal-used+earn);if(used>0)cbk.mov.unshift({at:now,v:-used});if(earn>0)cbk.mov.unshift({at:now,v:earn});cbk.mov=cbk.mov.slice(0,20);zss('ao-fit-cb',cbk)}
- zuse=false;zhead();setTimeout(()=>{zshow('zsm',false);zrender();ztoast(earn>0?'¡Ganaste '+money(earn)+' de cashback!':'Pedido enviado')},300);
+ setTimeout(()=>{zshow('zsm',false);zrender();ztoast(save?'Pedido enviado y guardado':'Pedido enviado')},300);
 });
 zrender();
 }
