@@ -6,6 +6,7 @@
 <title>Altos Origen · Lista de precios</title>
 <meta name="claude:search" content="Menú digital animado de una carnicería, con una sección aparte llamada Fácil Fit para armar porciones a la medida, con su lista de precios por kilo en kits, res, pollo y cerdo, carne empacada al vacío para negocios, otros productos y entregas. Se consulta en el celular, con botones para pedir a domicilio por WhatsApp o llamada. Estilo elegante y luminoso en blanco, verde oscuro y cobre, con el logo de cabeza de toro, sello giratorio, cinta de avisos en movimiento y precios que se animan al aparecer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Cinzel:wght@500;700&family=Playfair+Display:ital,wght@0,500;1,500;1,600&family=Fira+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root,:root[data-theme]{color-scheme:light;--bg:#FFFFFF;--paper:#F4F4F4;--ink:#2C3B36;--soft:#6B7370;--cu:#9C6640;--line:#E4E6E5;--btn:#2C3B36;--btx:#FFFFFF}
@@ -159,54 +160,220 @@ html:not([data-v=fit]) #vFit{display:none}
 html[data-v=fit] .sw a.on{background:#D23C17}
 </style>
 <main id="vFit">
-<section class="fh"><div class="wrap">
+<style>
+#vFit{--zb:#F3EBDD;--zb2:#EAE0CE;--zg:#18A058;--zgd:#0F7A42;--zo:#F26A1B;--zod:#D9560B;--zi:#24302A;--zs:#6A6F69;--zl:#E1D6C3;background:var(--zb);color:var(--zi);padding-top:68px;padding-bottom:110px;font-family:'Fira Sans',system-ui,sans-serif}
+#vFit *{box-sizing:border-box}
+.zw{max-width:1100px;margin:0 auto;padding:0 18px}
+.zh{font-family:'Barlow Condensed','Fira Sans',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.2px;line-height:.95;margin:0}
+.zbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border:0;border-radius:16px;background:var(--zo);color:#fff;font:700 17px 'Fira Sans',sans-serif;cursor:pointer;text-decoration:none;transition:transform .25s,background .25s,box-shadow .25s;box-shadow:0 10px 24px -12px rgba(242,106,27,.8)}
+.zbtn:hover{background:var(--zod);transform:translateY(-2px)}
+.zbtn:active{transform:scale(.97)}
+.zbtn.ghost{background:#fff;color:var(--zi);box-shadow:none;border:1.5px solid var(--zl)}
+.zbtn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.zhero{padding:26px 0 8px}
+.zhg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:26px;align-items:center}
+.zkick{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--zgd);background:#fff;border-radius:999px;padding:6px 12px}
+.zkick i{width:8px;height:8px;border-radius:50%;background:var(--zg);animation:zp 1.8s infinite}
+@keyframes zp{50%{transform:scale(1.6);opacity:.4}}
+.zhero h1{font-size:clamp(44px,10.5vw,84px);margin:14px 0 14px}
+.zhero h1 em{font-style:normal;color:var(--zg)}
+.zhero p{font-size:18px;color:var(--zs);margin:0 0 22px;max-width:30em}
+.zben{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
+.zben li{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:600}
+.zben svg{width:24px;height:24px;color:var(--zg);flex:none}
+.zph{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/3;background:var(--zb2)}
+.zph img,.zph>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.zph .ztag{position:absolute;left:14px;bottom:14px;background:var(--zi);color:#fff;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:600}
+.zrep{margin-top:14px}
+.zsec{padding:34px 0 6px;scroll-margin-top:80px}
+.zst{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.zst b{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--zi);color:#fff;font:800 20px 'Barlow Condensed',sans-serif;flex:none}
+.zst h2{font-size:clamp(30px,6vw,42px)}
+.ztabs{display:flex;gap:8px;margin-bottom:16px;overflow-x:auto}
+.ztabs button{min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--zl);background:#fff;color:var(--zi);font:700 15px 'Fira Sans',sans-serif;cursor:pointer;transition:background .25s,color .25s,border-color .25s;flex:none}
+.ztabs button[aria-selected=true]{background:var(--zg);border-color:var(--zg);color:#fff}
+.zgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,210px),1fr));gap:12px}
+.zcard{position:relative;display:flex;flex-direction:column;text-align:left;border:0;padding:0;border-radius:20px;background:#fff;overflow:hidden;cursor:pointer;font:inherit;color:inherit;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s;animation:zin .45s cubic-bezier(.2,.7,.2,1) both}
+.zcard:hover{transform:translateY(-4px);box-shadow:0 18px 30px -20px rgba(36,48,42,.5)}
+.zcard:active{transform:scale(.98)}
+.zci{position:relative;aspect-ratio:4/3;background:var(--zb2);overflow:hidden}
+.zci img,.zci>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.zcb{padding:12px 14px 14px}
+.zcb b{display:block;font-size:16px;line-height:1.2}
+.zcb span{display:block;font-size:14px;color:var(--zs);margin-top:4px}
+.zplus{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;background:var(--zo);color:#fff;display:grid;place-items:center;font-size:24px;line-height:1;box-shadow:0 6px 14px -6px rgba(0,0,0,.4)}
+.zcnt{position:absolute;left:10px;top:10px;background:var(--zg);color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+@keyframes zin{from{opacity:0;transform:translateY(12px)}}
+.zmot{background:var(--zi);color:#fff;border-radius:24px;padding:22px;display:grid;gap:14px;overflow:hidden;position:relative}
+#vFit .zmot h3{font-size:clamp(26px,5vw,34px);color:#fff}
+.zstat{display:flex;gap:22px;flex-wrap:wrap}
+.zstat div{font-size:14px;color:rgba(255,255,255,.75)}
+.zstat b{display:block;font:800 34px/1 'Barlow Condensed',sans-serif;color:#fff}
+.zstat b.bump{animation:zbu .5s}
+@keyframes zbu{40%{transform:scale(1.25);color:#7CE3A6}}
+.zdots{display:flex;flex-wrap:wrap;gap:5px;min-height:16px}
+.zdots i{width:16px;height:16px;border-radius:5px;animation:zpop .35s cubic-bezier(.2,.7,.2,1.4) both}
+.zdots small{font-size:12px;color:rgba(255,255,255,.7);align-self:center;margin-left:4px}
+@keyframes zpop{from{transform:scale(0)}}
+.zmsg{font-size:15px;color:#BDECCF;min-height:22px;transition:opacity .4s}
+.zlist{display:grid;gap:10px;margin-top:14px}
+.zli{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;background:#fff;border-radius:20px;padding:10px;animation:zin .4s cubic-bezier(.2,.7,.2,1) both}
+.zli .zth{width:72px;height:72px;border-radius:14px;overflow:hidden;position:relative;background:var(--zb2)}
+.zli .zth img,.zli .zth svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.zli h4{margin:2px 0 2px;font-size:16px}
+.zli .zmeta{font-size:14px;color:var(--zs)}
+.zli .zrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px}
+.zli .zsub{font:800 22px 'Barlow Condensed',sans-serif}
+.zact{display:flex;gap:6px;grid-column:1/-1;border-top:1px solid #EFE7DA;padding-top:8px}
+.zact button{flex:1;min-height:40px;border:0;border-radius:10px;background:var(--zb);color:var(--zi);font:600 13px 'Fira Sans',sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.zact button:hover{background:var(--zb2)}
+.zact svg{width:16px;height:16px}
+.zbad{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+.zbad.v{background:#DDF4E6;color:var(--zgd)}
+.zbad.i{background:#fff;color:var(--zs);border:1px solid var(--zl)}
+.zempty{background:#fff;border:2px dashed var(--zl);border-radius:20px;padding:24px;text-align:center;color:var(--zs)}
+.zraw{font-size:12px;color:var(--zs);margin-top:10px}
+.znut{margin:34px 0 0;background:#fff;border-radius:24px;padding:20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.znut svg{width:44px;height:44px;color:var(--zg);flex:none}
+.znut div{flex:1;min-width:200px}
+.znut b{display:block;font-size:18px}.znut span{color:var(--zs);font-size:15px}
+.znut a{min-height:48px;padding:0 18px;border-radius:14px;border:1.5px solid var(--zg);color:var(--zgd);font-weight:700;display:inline-flex;align-items:center;text-decoration:none}
+.zend{margin-top:26px;font-size:13px;color:var(--zs);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.zend a{color:var(--zgd)}
+.zbar{position:fixed;left:10px;right:10px;bottom:10px;z-index:25;max-width:620px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:20px;background:var(--zi);color:#fff;box-shadow:0 16px 40px -14px rgba(0,0,0,.55);transform:translateY(150%);transition:transform .5s cubic-bezier(.2,.7,.2,1);visibility:hidden}
+html[data-v=fit] .zbar.on{transform:none;visibility:visible}
+.zbar div{flex:1;font-size:14px;color:rgba(255,255,255,.8)}
+.zbar div b{display:block;color:#fff;font:800 22px/1.05 'Barlow Condensed',sans-serif}
+.zbar .zbtn{min-height:48px;padding:0 18px;font-size:15px}
+html[data-v=fit] .cbar,html[data-v=fit] .fab{display:none!important}
+.zsh{position:fixed;inset:0;z-index:40;background:rgba(20,27,24,.5);opacity:0;pointer-events:none;transition:opacity .3s}
+.zsh.open{opacity:1;pointer-events:auto}
+.zpn{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;max-height:92vh;overflow:auto;background:var(--zb);border-radius:26px 26px 0 0;transform:translateY(100%);transition:transform .4s cubic-bezier(.2,.7,.2,1);color:var(--zi)}
+.zsh.open .zpn{transform:none}
+@media(min-width:760px){.zpn{bottom:auto;top:50%;border-radius:26px;transform:translateY(-40%) scale(.96);opacity:0;transition:transform .35s,opacity .35s}.zsh.open .zpn{transform:translateY(-50%);opacity:1}}
+.zcfh{position:relative;aspect-ratio:16/9;background:var(--zb2);overflow:hidden}
+.zcfh img,.zcfh>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.zx{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--zi);font-size:20px;cursor:pointer;z-index:2}
+.zcfb{padding:18px 18px 22px;display:grid;gap:16px}
+.zcfb h3{font-size:34px}
+.zcfb .zpk{color:var(--zs);font-size:15px;margin-top:4px}
+.zlab{font-size:13px;font-weight:700;color:var(--zs);margin-bottom:8px;display:block}
+.zchips{display:flex;flex-wrap:wrap;gap:8px}
+.zchips button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--zl);background:#fff;font:600 15px 'Fira Sans',sans-serif;color:var(--zi);cursor:pointer}
+.zchips button[aria-pressed=true]{background:var(--zg);border-color:var(--zg);color:#fff}
+.zin2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.zgi{display:flex;align-items:center;background:#fff;border:2px solid var(--zl);border-radius:16px;padding:0 14px;min-height:60px;transition:border-color .2s}
+.zgi:focus-within{border-color:var(--zg)}
+.zgi input{width:100%;border:0;background:transparent;font:800 30px 'Barlow Condensed',sans-serif;color:var(--zi);outline:none;min-width:0}
+.zgi span{font-weight:700;color:var(--zs)}
+.zqs{display:flex;align-items:center;justify-content:space-between;background:#fff;border:2px solid var(--zl);border-radius:16px;min-height:60px;padding:0 6px}
+.zqs button{width:48px;height:48px;border-radius:12px;border:0;background:var(--zb);font-size:26px;font-weight:700;color:var(--zi);cursor:pointer}
+.zqs button:active{transform:scale(.92)}
+.zqs output{font:800 30px 'Barlow Condensed',sans-serif;min-width:40px;text-align:center}
+.zerr{color:#B3261E;font-size:13px;min-height:18px;margin-top:6px}
+.zcalc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:#fff;border-radius:18px;padding:14px}
+.zcalc div{font-size:12px;color:var(--zs);font-weight:600}
+.zcalc b{display:block;font:800 24px/1.1 'Barlow Condensed',sans-serif;color:var(--zi);margin-top:2px}
+.zcalc .zct b{color:var(--zo)}
+.zcfb .zbtn{width:100%}
+.zsum{padding:22px 18px 26px;display:grid;gap:14px}
+.zsum h3{font-size:34px}
+.zsr{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--zl);font-size:15px}
+.zsr small{display:block;color:var(--zs);font-size:13px}
+.zsr b{white-space:nowrap}
+.zstot{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+.zstot b{font:800 34px 'Barlow Condensed',sans-serif;color:var(--zo)}
+.zfm{display:grid;gap:10px}
+.zfm label{display:grid;gap:5px;font-size:13px;font-weight:700;color:var(--zs)}
+.zfm input,.zfm select,.zfm textarea{font:16px 'Fira Sans',sans-serif;padding:12px 14px;border:1.5px solid var(--zl);border-radius:12px;background:#fff;color:var(--zi);width:100%}
+.zfm textarea{min-height:64px;resize:vertical}
+.zfm p{margin:0;font-size:13px;color:var(--zgd);background:#DDF4E6;border-radius:10px;padding:10px 12px}
+.zwa{background:var(--zg);box-shadow:0 10px 24px -12px rgba(24,160,88,.8);width:100%}
+.zwa:hover{background:var(--zgd)}
+.zclr{background:none;border:0;color:var(--zs);text-decoration:underline;font:14px 'Fira Sans',sans-serif;cursor:pointer;min-height:44px}
+.ztoast{position:fixed;left:50%;bottom:92px;z-index:50;transform:translate(-50%,20px);background:var(--zg);color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;white-space:nowrap}
+.ztoast.on{opacity:1;transform:translate(-50%,0)}
+#vFit button:focus-visible,#vFit a:focus-visible,#vFit input:focus-visible,#vFit select:focus-visible,#vFit textarea:focus-visible{outline:3px solid var(--zo);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#vFit *,#vFit *::before{animation:none!important;transition:none!important}}
+</style>
+
+<section class="zhero"><div class="zw zhg">
   <div>
-    <h1>Fácil <span>Fit</span></h1>
-    <p class="ffl">Tu carne ya pesada y separada por comida. Tú solo cocinas y sigues con tu dieta.</p>
-    <div class="fcta"><button type="button" class="ffb" data-go="arma">Armar mi semana</button><button type="button" class="ffb alt" data-go="porcion">Elegir por producto</button></div>
+    <span class="zkick"><i></i>Fácil Fit · Propósitos 2027</span>
+    <h1 class="zh">Grandes resultados comienzan con <em>pequeños hábitos.</em></h1>
+    <p>Nosotros preparamos tus porciones. Tú enfócate en tus objetivos.</p>
+    <button type="button" class="zbtn" data-zgo="zs1">Prepara tu semana</button>
+    <div class="zrep" id="zrep" hidden><button type="button" class="zbtn ghost" id="zrepb">↻ Repetir mi último pedido</button></div>
+    <ul class="zben">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Porciones a tu medida</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="13" rx="3"/><path d="M4 10h16M9 3v3M15 3v3"/></svg>Proteínas listas para cocinar</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Menos tiempo, más constancia</li>
+    </ul>
   </div>
-  <div class="fpl" aria-hidden="true"><div class="fbk" id="fart"></div>
-    <svg class="vgx a" viewBox="0 0 100 120"><path d="M50 4c17 0 22 26 32 46 14 30-3 66-32 66S4 80 18 50C28 30 33 4 50 4z" fill="#2F6B34"/><path d="M50 13c12 0 17 22 25 40 11 26-2 55-25 55S14 79 25 53c8-18 13-40 25-40z" fill="#DDEB8B"/><circle cx="50" cy="76" r="19" fill="#8A4F2A"/><circle cx="44" cy="70" r="5" fill="#B77B4E"/></svg>
-    <svg class="vgx b" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#C92F1A"/><circle cx="50" cy="50" r="40" fill="#F2694B"/><g fill="#C92F1A"><path id="tq" d="M50 44c-12-6-14-22-6-28 4-2 8-2 12 0 8 6 6 22-6 28z"/><use href="#tq" transform="rotate(72 50 50)"/><use href="#tq" transform="rotate(144 50 50)"/><use href="#tq" transform="rotate(216 50 50)"/><use href="#tq" transform="rotate(288 50 50)"/></g><g fill="#FFE2A0"><g id="ts"><ellipse cx="46" cy="24" rx="2" ry="3.4"/><ellipse cx="54" cy="27" rx="2" ry="3.4"/><ellipse cx="49" cy="34" rx="2" ry="3.4"/></g><use href="#ts" transform="rotate(72 50 50)"/><use href="#ts" transform="rotate(144 50 50)"/><use href="#ts" transform="rotate(216 50 50)"/><use href="#ts" transform="rotate(288 50 50)"/></g></svg>
-    <svg class="vgx c" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#5E9B2D"/><circle cx="50" cy="50" r="41" fill="#F4F9D2"/><g fill="#B5D853"><path id="lq" d="M50 47L36 17c8-6 20-6 28 0z" stroke="#B5D853" stroke-width="3" stroke-linejoin="round"/><use href="#lq" transform="rotate(60 50 50)"/><use href="#lq" transform="rotate(120 50 50)"/><use href="#lq" transform="rotate(180 50 50)"/><use href="#lq" transform="rotate(240 50 50)"/><use href="#lq" transform="rotate(300 50 50)"/></g></svg>
-    <div class="fyr">Propósitos<b>2027</b></div>
-  </div>
+  <div class="zph" id="zhph"><span class="ztag">Tú eliges los gramos · nosotros pesamos</span></div>
 </div></section>
 
-<section class="fpn" id="arma"><div class="wrap">
-  <h2>Arma tu semana</h2>
-  <p class="ffl">Dinos cuánto comes y nosotros hacemos las cuentas. Cada cuadro es una porción.</p>
-  <div class="fpg">
-    <div class="fpc">
-      <fieldset><legend>¿Qué días?</legend><div class="fop" id="pD"></div></fieldset>
-      <fieldset><legend>¿Cuántas comidas con carne al día?</legend><div class="fop" id="pM"></div></fieldset>
-      <fieldset><legend>¿Cuántos gramos por comida?</legend><div class="fop" id="pG"></div></fieldset>
-      <fieldset><legend>¿Qué te gusta?</legend><div class="fop" id="pP"></div></fieldset>
+<section class="zsec" id="zs1"><div class="zw">
+  <div class="zst"><b>1</b><h2 class="zh">Elige tu proteína</h2></div>
+  <div class="ztabs" role="tablist" aria-label="Categorías" id="ztabs"></div>
+  <div class="zgrid" id="zgrid"></div>
+  <p class="zraw">Toca un producto para elegir tus gramos (paso 2). Todos los gramajes son de producto crudo.</p>
+</div></section>
+
+<section class="zsec" id="zs3"><div class="zw">
+  <div class="zst"><b>3</b><h2 class="zh">Completa tu semana</h2></div>
+  <div class="zmot" aria-live="polite">
+    <h3 class="zh" id="zmt">Tu semana empieza aquí</h3>
+    <div class="zstat"><div><b id="zsp">0</b>porciones preparadas</div><div><b id="zsk">0 kg</b>de alimentos proteicos</div><div><b id="zst">$0</b>total aproximado</div></div>
+    <div class="zdots" id="zdots"></div>
+    <div class="zmsg" id="zmsg">El progreso comienza con la preparación.</div>
+  </div>
+  <div class="zlist" id="zlist"></div>
+  <div class="znut">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l1 3H8z"/><rect x="5" y="6" width="14" height="15" rx="2"/><path d="M9 11h6M9 15h4"/></svg>
+    <div><b>¿Tu nutriólogo ya te dio un plan?</b><span>Envíanoslo por WhatsApp y te ayudamos a preparar tus porciones.</span></div>
+    <a href="https://wa.me/523334049756?text=Hola%2C%20mi%20nutri%C3%B3logo%20me%20dio%20un%20plan.%20%C2%BFMe%20ayudan%20a%20preparar%20mis%20porciones%3F%20Les%20env%C3%ADo%20mi%20plan%3A" target="_blank" rel="noopener">Enviar mi plan</a>
+  </div>
+  <div class="zend"><span>Imágenes ilustrativas · Gramajes en crudo.</span><a href="#menu">Ver menú completo</a></div>
+</div></section>
+
+<div class="zbar" id="zbar"><div><b id="zbp">0 porciones</b><span id="zbt">$0</span></div><button type="button" class="zbtn" id="zbrev">Revisar pedido</button></div>
+
+<div class="zsh" id="zcf" role="dialog" aria-modal="true" aria-labelledby="zcft"><div class="zpn">
+  <div class="zcfh" id="zcfph"><button type="button" class="zx" data-zclose aria-label="Cerrar">✕</button></div>
+  <div class="zcfb">
+    <div><h3 class="zh" id="zcft">Producto</h3><div class="zpk" id="zcfp"></div></div>
+    <div id="zprw"><span class="zlab">Presentación</span><div class="zchips" id="zpres"></div></div>
+    <div class="zin2">
+      <div><label class="zlab" for="zg">Gramos por porción</label><div class="zgi"><input id="zg" type="number" inputmode="numeric" min="30" max="3000" step="1" placeholder="Ej. 180"><span>g</span></div><div class="zerr" id="zge"></div></div>
+      <div><span class="zlab" id="zql">Porciones</span><div class="zqs" role="group" aria-labelledby="zql"><button type="button" data-zq="-1" aria-label="Una porción menos">−</button><output id="zq">5</output><button type="button" data-zq="1" aria-label="Una porción más">+</button></div></div>
     </div>
-    <div class="fbd">
-      <div class="fwk" id="pW"></div>
-      <p class="tip">Toca un cuadro para cambiarle la carne.</p>
-      <div class="fsm" id="pS"></div>
-      <div class="ftt"><div id="pT" aria-live="polite"></div><button type="button" class="ffb" id="pA">Agregar mi semana</button></div>
+    <div id="zpkg"></div>
+    <div class="zcalc"><div>Por porción<b id="zcpp">—</b></div><div>Peso total<b id="zckg">—</b></div><div class="zct">Subtotal<b id="zcst">—</b></div></div>
+    <button type="button" class="zbtn" id="zadd" disabled>Agregar a mi semana</button>
+    <p class="zraw" style="margin:0">Gramajes de producto crudo. El peso final puede variar ligeramente.</p>
+  </div>
+</div></div>
+
+<div class="zsh" id="zsm" role="dialog" aria-modal="true" aria-labelledby="zsmt"><div class="zpn">
+  <button type="button" class="zx" data-zclose aria-label="Cerrar">✕</button>
+  <div class="zsum">
+    <h3 class="zh" id="zsmt">Tu semana</h3>
+    <div id="zsl"></div>
+    <div class="zstot"><span id="zsn"></span><b id="zstt">$0</b></div>
+    <p class="zraw" style="margin:0">Total aproximado. Te confirmamos el importe final por WhatsApp.</p>
+    <div class="zfm">
+      <label for="zfn">Nombre<input id="zfn" autocomplete="name"></label>
+      <label for="zfe">Entrega<select id="zfe"><option>Servicio a domicilio en Tepatitlán</option><option>Entrega en San José de Gracia</option><option>Recoger en tienda</option></select></label>
+      <p id="zfeno"></p>
+      <label for="zfd" id="zfdw">Dirección<input id="zfd" autocomplete="street-address"></label>
+      <label for="zfo">Notas<textarea id="zfo" placeholder="Ej. día de entrega, cortes delgados"></textarea></label>
     </div>
+    <a class="zbtn zwa" id="zwa" href="#" target="_blank" rel="noopener">Pedir mi semana por WhatsApp</a>
+    <button type="button" class="zclr" id="zclr">Vaciar mi semana</button>
   </div>
-</div></section>
-
-<section class="fpr" id="porcion"><div class="wrap">
-  <h2>O elige por producto</h2>
-  <p class="ffl">Toca los gramos que marca tu dieta y cuántas porciones quieres. El peso es de la carne en crudo.</p>
-  <div class="fgrid" id="fgrid"></div>
-</div></section>
-
-<section class="fcf" id="finos"><div class="wrap">
-  <div class="cfp" id="cfp"></div>
-  <div>
-    <h2>Cortes finos</h2>
-    <p class="ffl">Piezas de unos 300 g. El peso puede variar un poco y se cobra según lo que pese tu pieza.</p>
-    <div class="cfl" id="fgrid2"></div>
-  </div>
-</div></section>
-<div class="wrap fend"><p>Imágenes ilustrativas.</p><a href="#menu">Ver menú completo</a></div>
+</div></div>
+<div class="ztoast" id="ztoast" role="status"></div>
 </main>
 
 
@@ -825,69 +992,135 @@ const U=(id,x='')=>`https://images.unsplash.com/photo-${id}?w=900&q=70&auto=form
 const fp=(x,y,z,h=560)=>`&h=${h}&crop=focalpoint&fp-x=${x}&fp-y=${y}&fp-z=${z}`;
 const PH={hero:['1762631934518-f75e233413ca',fp(.5,.5,1,900)],pollo:['1676471759564-8426f19510c0',fp(.5,.62,1.35)],bistec:['1613454320437-0c228c8b1723',fp(.5,.5,1)],molres:['1764620931673-ba46205f2e4e',fp(.42,.04,3.4)],hamb:['1607623814075-e51df1bdc82f',fp(.55,.55,1.1)],lomo:['1579636858754-c1048da9c361',fp(.55,.5,1.3)],molcer:['1764620931673-ba46205f2e4e',fp(.85,.62,2.4)],fino:['1690983322025-aab4f95a0269',fp(.5,.5,1,900)]};
 const pimg=(k,alt,c='ph4')=>`<img class="${c}" src="${U(...PH[k])}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="this.remove()">`;
-const COL={pollo:'#FFC145',bistec:'#F4714F',molres:'#D9507F',hamb:'#A5CF4C',lomo:'#B08AD0',molcer:'#5CC4A2'};
-const GRS=[100,150,200];
-document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="position:absolute" aria-hidden="true">${PORC.map(o=>`<symbol id="pr-${o.k}" viewBox="34 92 168 116">${protein(o.k)}</symbol>`).join('')}</svg>`);
-const pic=k=>`<svg aria-hidden="true"><use href="#pr-${k}"/></svg>`;
-const r100=v=>Math.round(v*100)/100;
-const FN=k=>PORC.find(o=>o.k===k);
-const stepr=(k,v,n)=>`<span class="fst"><button type="button" data-st="-1" data-k="${k}" aria-label="Menos porciones de ${esc(n)}">−</button><input id="q-${k}" data-qi="${k}" type="number" inputmode="numeric" min="1" max="99" value="${v}" aria-label="Porciones de ${esc(n)}"><button type="button" data-st="1" data-k="${k}" aria-label="Más porciones de ${esc(n)}">+</button></span>`;
-const cardP=o=>`<article class="fc rv" style="--c:${COL[o.k]}"><div class="fi">${pimg(o.k,o.n)}<span class="stk">${pic(o.k)}</span></div><div class="fb"><div><h3>${esc(o.n)}</h3><div class="pp">${o.p?`$${o.p} por kg`:'Precio por confirmar'}</div></div><div><div class="flb">Gramos por ${o.fix?'pieza':'porción'}</div><div class="gch" role="group" aria-label="Gramos por ${o.fix?'pieza':'porción'} de ${esc(o.n)}">${(o.fix||GRS).map(g=>`<button type="button" data-gc="${g}" data-k="${o.k}">${g} g</button>`).join('')}<input type="hidden" id="g-${o.k}" value="${o.d}">${o.fix?'':`<label class="gow"><input id="o-${o.k}" data-gi="${o.k}" type="number" inputmode="numeric" min="50" max="2000" step="10" placeholder="Otro" aria-label="Otros gramos por porción de ${esc(o.n)}">g</label>`}</div></div><div class="qrw"><span class="flb" style="margin:0">${o.fix?'Piezas':'Porciones'}</span>${stepr(o.k,5,o.n)}</div><div class="fft"><div class="st2" id="s-${o.k}"></div><button type="button" class="ad2" data-add="${o.k}" aria-label="Agregar ${esc(o.n)}">Agregar</button></div></div></article>`;
-const cardF=([k,n,p])=>`<div class="cfr"><div><b>${esc(n)}</b><small>$${p} por kg</small></div><div class="cp"><small>Pieza aprox.</small>${money(r100(p*FINO_G/1000))}</div><span class="q" data-id="pz-${k}"></span></div>`;
-document.getElementById('fgrid').innerHTML=PORC.map(cardP).join('');
-document.getElementById('fgrid2').innerHTML=FINOS.map(cardF).join('');
-document.getElementById('cfp').innerHTML=pimg('fino','Dos cortes de res con romero y jitomate','')+`<div><span>Cada pieza</span><b>${FINO_G} g</b><span>aprox.</span></div>`;
-const fart=document.getElementById('fart');
-fart.innerHTML=meal('pollo','#fff').replace('viewBox="0 0 400 300"','viewBox="50 0 300 300"');
-fart.insertAdjacentHTML('afterend',`<img class="hph" src="${U(...PH.hero)}" alt="" decoding="async" onerror="this.remove()">`);
-const val=(id,mn,mx)=>{const e=document.getElementById(id);const v=Math.round(+e.value);return v>=mn&&v<=mx?v:null};
-const upd=k=>{const o=FN(k),out=document.getElementById('s-'+k),g=val('g-'+k,50,2000),q=val('q-'+k,1,99);
- vf.querySelectorAll(`[data-gc][data-k="${k}"]`).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.gc===g));
- if(!g||!q){out.innerHTML=`<span class="er">${g?'De 1 a 99 porciones':'De 50 a 2000 g'}</span>`;return}
- const kg=g*q/1000;out.innerHTML=`${o.p?`<b>${money(r100(o.p*kg))}</b>`:''}${q} × ${g} g = ${+kg.toFixed(2)} kg`};
-const vf=document.getElementById('vFit');
-PORC.forEach(o=>upd(o.k));
+/* Fácil Fit: arma tu semana */
+{
+const ZC={res:['Bistec','Bistec especial','Molida de res','Chuleta de res','Bandera','Costilla deshuesada','Arrachera marinada','Rib eye','New York','Top sirloin','Picaña','Filete de res'],pollo:['Filete de pollo','Pechuga sin hueso','Pechuga con hueso','Pierna y muslo'],cerdo:['Lomo de cerdo','Lomo chico','Pierna de cerdo','Costilla de cerdo','Molida cerdo','Molida mixta']};
+const ZPRES={'Bistec':['Bistec','Picado','Fajitas'],'Bistec especial':['Bistec','Picado','Fajitas'],'Bandera':['Bistec','Picada'],'Filete de pollo':['Filete','Picado','Fajitas'],'Pechuga sin hueso':['Filete','Picada','Fajitas'],'Lomo de cerdo':['Bisteces','Trozo','Picado'],'Lomo chico':['Bisteces','Trozo','Picado'],'Pierna de cerdo':['Bisteces','Trozo']};
+const ZFINO=new Set(['Rib eye','New York','Top sirloin','Picaña','Filete de res']);
+const ZCOL={res:'#E2553B',pollo:'#F2B33D',cerdo:'#E78AA6'};
+const ZMSG=['El progreso comienza con la preparación.','La constancia se construye todos los días.','Tu próxima semana empieza hoy.','Menos tiempo preparando, más tiempo para ti.','Cada pequeño hábito cuenta.'];
+const ZP={};
+lists.filter(l=>ZC[l.id]).forEach(l=>ZC[l.id].forEach(n=>{const it=l.items.find(x=>x[1]===n);if(it&&it[3]>0)ZP[l.id+':'+n]={id:l.id+':'+n,cat:l.id,n:n==='Molida cerdo'?'Molida de cerdo':n,p:it[3],pres:ZPRES[n]||null}}));
+const zph=o=>o.cat==='pollo'?'pollo':o.cat==='cerdo'?(/Molida/.test(o.n)?'molcer':'lomo'):/Molida/.test(o.n)?'molres':ZFINO.has(o.n)?'fino':'bistec';
+const zpic=(o,c='')=>meal(zph(o)==='fino'?'bistec':zph(o),'#EAE0CE')+pimg(zph(o),o.n,c);
+const zr2=v=>Math.round(v*100)/100;
+const zkg=g=>{const k=g/1000;return (k<1?Math.round(g)+' g':(+k.toFixed(2)).toLocaleString('es-MX')+' kg')};
+const zvac=g=>g>250;
+const zbadge=g=>zvac(g)?'<span class="zbad v">✓ Empacado individual al vacío</span>':'<span class="zbad i">Porción individual</span>';
+const zls=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const zss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const zok=l=>l&&ZP[l.id]&&Number.isInteger(l.g)&&l.g>=30&&l.g<=3000&&Number.isInteger(l.q)&&l.q>=1&&l.q<=99&&(!l.pr||(ZP[l.id].pres||[]).includes(l.pr));
+let wk=zls('ao-fit-week',[]);if(!Array.isArray(wk))wk=[];wk=wk.filter(zok);
+const zsave=()=>zss('ao-fit-week',wk);
+const $z=i=>document.getElementById(i);
+const lsub=l=>zr2(ZP[l.id].p*l.g*l.q/1000);
+const lpp=l=>zr2(ZP[l.id].p*l.g/1000);
+const zportions=()=>wk.reduce((a,l)=>a+l.q,0);
+const zgrams=()=>wk.reduce((a,l)=>a+l.g*l.q,0);
+const ztotal=()=>zr2(wk.reduce((a,l)=>a+lsub(l),0));
+let zcat='res',zmi=0;
 
-/* Planeador semanal */
-const DN=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'],DL=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
-const PK=PORC.filter(o=>!o.fix).map(o=>o.k);
-const P={d:5,m:2,g:150,s:['pollo','bistec','molres'],o:{}};
-const $p=i=>document.getElementById(i);
-const pcell=(d,m)=>P.o[d+'-'+m]||P.s[(d*P.m+m+(P.s.length>1&&P.m%P.s.length===0?d:0))%P.s.length];
-const pcount=()=>{const c={};for(let d=0;d<P.d;d++)for(let m=0;m<P.m;m++){const k=pcell(d,m);c[k]=(c[k]||0)+1}return c};
-const ob=(a,v,t,on)=>`<button type="button" data-${a}="${v}" aria-pressed="${on}">${t}</button>`;
-$p('pD').innerHTML=[[5,'Lunes a viernes'],[6,'Lunes a sábado'],[7,'Toda la semana']].map(([v,t])=>ob('pd',v,t)).join('');
-$p('pM').innerHTML=[1,2,3].map(v=>ob('pm',v,v)).join('');
-$p('pG').innerHTML=[...GRS,250].map(v=>ob('pg',v,v+' g')).join('')+`<label class="gow"><input id="pGi" placeholder="Otro" type="number" inputmode="numeric" min="50" max="2000" step="10" aria-label="Otros gramos por comida">g</label>`;
-$p('pP').innerHTML=PK.map(k=>`<button type="button" class="pbt" data-pp="${k}" style="--c:${COL[k]}"><i>${pic(k)}</i>${esc(FN(k).n)}</button>`).join('');
-function pdraw(){
- for(const[a,v]of[['pd',P.d],['pm',P.m],['pg',P.g]])vf.querySelectorAll(`[data-${a}]`).forEach(b=>b.setAttribute('aria-pressed',+b.dataset[a]===v));
- vf.querySelectorAll('[data-pp]').forEach(b=>b.setAttribute('aria-pressed',P.s.includes(b.dataset.pp)));
- const w=$p('pW');w.style.gridTemplateColumns=`repeat(${P.d},minmax(0,1fr))`;
- let h=DN.slice(0,P.d).map(d=>`<span aria-hidden="true">${d}</span>`).join('');
- for(let m=0;m<P.m;m++)for(let d=0;d<P.d;d++){const k=pcell(d,m);h+=`<button type="button" class="tup" data-tp="${d}-${m}" style="--c:${COL[k]}" title="${esc(FN(k).n)}" aria-label="Comida ${m+1} del ${DL[d]}: ${esc(FN(k).n)}. Cambiar">${pic(k)}</button>`}
- w.innerHTML=h;
- const c=pcount(),ks=PK.filter(k=>c[k]),n=P.d*P.m;
- $p('pS').innerHTML=ks.map(k=>`<div><i style="--c:${COL[k]}"></i>${c[k]} de ${esc(FN(k).n)}</div>`).join('');
- const ok=P.g!=null;$p('pA').disabled=!ok;$p('pA').style.opacity=ok?'':.5;
- if(!ok){$p('pT').innerHTML='<small>Escribe de 50 a 2000 g por comida.</small>';return}
- const t=r100(ks.reduce((a,k)=>a+(FN(k).p||0)*P.g/1000*c[k],0)),pe=ks.filter(k=>FN(k).p==null).map(k=>FN(k).n.toLowerCase());
- $p('pT').innerHTML=`${t?`<b>${money(t)}</b>`:''}<small>${n} ${n===1?'porción':'porciones'} de ${P.g} g · ${+(n*P.g/1000).toFixed(2)} kg</small><small>${pe.length?'Precio por confirmar: '+esc(pe.join(' y ')):'Unos '+money(Math.round(t/n))+' por comida'}</small>`}
-pdraw();
-const flash=(b,t)=>{b.textContent='✓ Agregado';b.classList.add('done');clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=t;b.classList.remove('done')},1600)};
-const pit=(k,g,q)=>{const id=`por-${k}-${g}`;ensureCat(id);cart[id]=(cart[id]||0)+q};
-const fin=e=>{const gi=e.target.dataset.gi,k=gi||e.target.dataset.qi;if(gi)document.getElementById('g-'+gi).value=e.target.value===''&&!e.target.validity.badInput?FN(gi).d:e.target.value;if(k)upd(k);if(e.target.id==='pGi'){P.g=e.target.value===''?150:val('pGi',50,2000);pdraw()}};
-vf.addEventListener('input',fin);
-vf.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
- if(D.go){document.getElementById(D.go).scrollIntoView({behavior:reduce?'auto':'smooth'});return}
- if(D.gc){document.getElementById('g-'+D.k).value=D.gc;const o=document.getElementById('o-'+D.k);if(o)o.value='';upd(D.k);return}
- if(D.st){const i=document.getElementById('q-'+D.k);i.value=Math.min(99,Math.max(1,(Math.round(+i.value)||0)+ +D.st));upd(D.k);return}
- if(D.add){const k=D.add,g=val('g-'+k,50,2000),q=val('q-'+k,1,99);if(!g||!q)return;pit(k,g,q);save();draw();flash(b,'Agregar');return}
- if(D.pd){P.d=+D.pd;pdraw()}else if(D.pm){P.m=+D.pm;pdraw()}
- else if(D.pg){P.g=+D.pg;$p('pGi').value='';pdraw()}
- else if(D.pp){const k=D.pp,on=P.s.includes(k);if(on&&P.s.length===1)return;P.s=PK.filter(x=>x===k?!on:P.s.includes(x));P.o={};pdraw()}
- else if(D.tp){const[d,m]=D.tp.split('-');P.o[D.tp]=PK[(PK.indexOf(pcell(+d,+m))+1)%PK.length];pdraw();vf.querySelector(`[data-tp="${D.tp}"]`).focus({preventScroll:true})}
- else if(b.id==='pA'){if(P.g==null)return;const c=pcount();PK.forEach(k=>c[k]&&pit(k,P.g,c[k]));save();draw();flash(b,'Agregar mi semana');op(true)}});
+/* Paso 1 */
+$z('ztabs').innerHTML=[['res','Res'],['pollo','Pollo'],['cerdo','Cerdo']].map(([k,t])=>`<button type="button" role="tab" data-zcat="${k}" aria-selected="${k===zcat}">${t}</button>`).join('');
+function zgrid(){
+ const ps=Object.values(ZP).filter(o=>o.cat===zcat);
+ $z('zgrid').innerHTML=ps.map((o,i)=>{const n=wk.filter(l=>l.id===o.id).reduce((a,l)=>a+l.q,0);return `<button type="button" class="zcard" data-zp="${esc(o.id)}" style="animation-delay:${i*40}ms" aria-label="${esc(o.n)}, $${o.p} por kilo. Elegir porciones"><span class="zci">${zpic(o)}${n?`<span class="zcnt">${n} en tu semana</span>`:''}<span class="zplus" aria-hidden="true">+</span></span><span class="zcb"><b>${esc(o.n)}</b><span>$${o.p} / kg</span></span></button>`}).join('');
+}
+$z('zhph').insertAdjacentHTML('afterbegin',meal('pollo','#EAE0CE')+`<img src="${U(...PH.hero)}" alt="Plato de pollo a la parrilla con arroz y verduras" decoding="async" onerror="this.remove()">`);
+
+/* Paso 2: configurador */
+const cf={o:null,pr:null,q:5,edit:-1};
+let zlast=null;
+function zopen(id,edit=-1){
+ const o=ZP[id];if(!o)return;const l=edit>=0?wk[edit]:null;
+ cf.o=o;cf.edit=edit;cf.pr=l?l.pr:(o.pres?o.pres[0]:null);cf.q=l?l.q:5;
+ $z('zcfph').querySelectorAll('img,svg').forEach(e=>e.remove());$z('zcfph').insertAdjacentHTML('beforeend',zpic(o));
+ $z('zcft').textContent=o.n;$z('zcfp').textContent=`$${o.p} por kg`+(ZFINO.has(o.n)?' · corte fino':'');
+ $z('zprw').hidden=!o.pres;$z('zpres').innerHTML=(o.pres||[]).map(p=>`<button type="button" data-zpr="${esc(p)}" aria-pressed="${p===cf.pr}">${esc(p)}</button>`).join('');
+ $z('zg').value=l?l.g:'';$z('zq').textContent=cf.q;
+ $z('zadd').textContent=edit>=0?'Guardar cambios':'Agregar a mi semana';
+ zcalc();zshow('zcf',true);setTimeout(()=>{if(!l)$z('zg').focus({preventScroll:true})},380);
+}
+const zgv=()=>{const s=$z('zg').value.trim();if(s==='')return null;const v=+s;return Number.isFinite(v)?Math.round(v):NaN};
+function zcalc(){
+ const g=zgv(),o=cf.o,ok=Number.isInteger(g)&&g>=30&&g<=3000;
+ $z('zge').textContent=g===null?'':(ok?'':'Escribe entre 30 y 3000 g');
+ $z('zq').textContent=cf.q;
+ $z('zpkg').innerHTML=ok?zbadge(g)+(zvac(g)?'':' <span class="zraw" style="display:inline">Se prepara por separado; el vacío no está garantizado.</span>'):'';
+ if(!ok){$z('zcpp').textContent='—';$z('zckg').textContent='—';$z('zcst').textContent='—';$z('zadd').disabled=true;return}
+ $z('zcpp').textContent=money(zr2(o.p*g/1000));$z('zckg').textContent=zkg(g*cf.q);$z('zcst').textContent=money(zr2(o.p*g*cf.q/1000));$z('zadd').disabled=false;
+}
+function zadd(){
+ const g=zgv();if(!(Number.isInteger(g)&&g>=30&&g<=3000))return;
+ const nl={id:cf.o.id,g,q:cf.q,pr:cf.pr};
+ if(cf.edit>=0){wk[cf.edit]=nl;zlast=cf.edit}
+ else{const i=wk.findIndex(l=>l.id===nl.id&&l.g===nl.g&&l.pr===nl.pr);if(i>=0){wk[i].q=Math.min(99,wk[i].q+nl.q);zlast=i}else{wk.push(nl);zlast=wk.length-1}}
+ zsave();zshow('zcf',false);zrender(true);ztoast(cf.edit>=0?'Cambios guardados':'¡Agregado a tu semana!');
+}
+
+/* Paso 3 */
+function zrender(bump){
+ zgrid();
+ const P=zportions(),G=zgrams(),T=ztotal();
+ $z('zmt').textContent=P?'¡Tu semana está tomando forma!':'Tu semana empieza aquí';
+ $z('zsp').textContent=P;$z('zsk').textContent=zkg(G);$z('zst').textContent=money(T);
+ if(bump&&!reduce)['zsp','zsk','zst'].forEach(i=>{const e=$z(i);e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')});
+ const dots=[];wk.forEach(l=>{for(let i=0;i<l.q;i++)dots.push(ZCOL[ZP[l.id].cat])});
+ $z('zdots').innerHTML=dots.slice(0,70).map((c,i)=>`<i style="background:${c};animation-delay:${Math.min(i,30)*15}ms"></i>`).join('')+(dots.length>70?`<small>+${dots.length-70}</small>`:'');
+ $z('zlist').innerHTML=wk.length?wk.map((l,i)=>{const o=ZP[l.id];return `<article class="zli"${i===zlast?'':' style="animation:none"'}><span class="zth">${zpic(o)}</span><div><h4>${esc(o.n)}${l.pr?` · <span style="font-weight:500">${esc(l.pr)}</span>`:''}</h4><div class="zmeta">${l.g} g × ${l.q} ${l.q===1?'porción':'porciones'} · ${zkg(l.g*l.q)}</div><div class="zrow">${zbadge(l.g)}<span class="zsub">${money(lsub(l))}</span></div></div><div class="zact"><button type="button" data-ze="${i}" aria-label="Editar ${esc(o.n)} ${l.g} g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Editar</button><button type="button" data-zd="${i}" aria-label="Duplicar ${esc(o.n)} ${l.g} g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Duplicar</button><button type="button" data-zx="${i}" aria-label="Eliminar ${esc(o.n)} ${l.g} g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>Eliminar</button></div></article>`}).join(''):'<div class="zempty">Aún no agregas porciones. Elige una proteína arriba y escribe tus gramos.</div>';
+ zlast=null;
+ $z('zbar').classList.toggle('on',P>0);
+ $z('zbp').textContent=P+(P===1?' porción':' porciones');$z('zbt').textContent=zkg(G)+' · '+money(T);
+ $z('zrep').hidden=!(zls('ao-fit-last',[])||[]).filter(zok).length;
+ zsum();
+}
+function zfeno(){const v=$z('zfe').value;$z('zfdw').hidden=v.startsWith('Recoger');$z('zfeno').textContent=v.includes('San José')?'En San José de Gracia entregamos a domicilio de lunes a viernes después de las 5:00 pm, y sábado y domingo a las 11:00 am (pide antes de las 9:00 am o un día antes).':v.includes('Tepatitlán')?'En Tepatitlán entregamos a domicilio todos los días, de 8:00 am a 3:00 pm.':'Puedes recoger tu pedido de 7:30 am a 4:00 pm.'}
+function zmsgtxt(){
+ const g=i=>$z(i).value.trim();
+ let t='Hola, quiero pedir mi semana Fácil Fit:\n\n';
+ wk.forEach(l=>{const o=ZP[l.id];t+=`• ${o.n}${l.pr?' ('+l.pr+')':''}\n   ${l.q} ${l.q===1?'porción':'porciones'} de ${l.g} g · ${zkg(l.g*l.q)} · ${zvac(l.g)?'Empacado individual al vacío':'Porción individual'}\n   ${money(lpp(l))} c/u · Subtotal ${money(lsub(l))}\n`});
+ t+=`\nTotal: ${zportions()} porciones · ${zkg(zgrams())} · ${money(ztotal())} (aprox.)\nGramajes en crudo.\n`;
+ if(g('zfn'))t+=`\nNombre: ${g('zfn')}`;t+=`\nEntrega: ${$z('zfe').value}`;if(g('zfd')&&!$z('zfdw').hidden)t+=`\nDirección: ${g('zfd')}`;if(g('zfo'))t+=`\nNotas: ${g('zfo')}`;
+ return t;
+}
+function zsum(){
+ $z('zsl').innerHTML=wk.map(l=>{const o=ZP[l.id];return `<div class="zsr"><div>${esc(o.n)}${l.pr?' · '+esc(l.pr):''}<small>${l.q} × ${l.g} g · ${zkg(l.g*l.q)} · ${zvac(l.g)?'Al vacío':'Porción individual'}</small></div><b>${money(lsub(l))}</b></div>`}).join('');
+ $z('zsn').textContent=`${zportions()} porciones · ${zkg(zgrams())}`;$z('zstt').textContent=money(ztotal());
+ zfeno();$z('zwa').href='https://wa.me/523334049756?text='+encodeURIComponent(zmsgtxt());
+}
+
+/* Hojas y avisos */
+let zprev=null;
+function zshow(id,on){const e=$z(id);if(on){zprev=document.activeElement;e.classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>e.querySelector('[data-zclose]')?.focus({preventScroll:true}),50)}else{e.classList.remove('open');if(!document.querySelector('.zsh.open'))document.body.style.overflow='';zprev?.focus?.({preventScroll:true})}}
+let ztt;function ztoast(t){const e=$z('ztoast');e.textContent=t;e.classList.add('on');clearTimeout(ztt);ztt=setTimeout(()=>e.classList.remove('on'),1800);zmi=(zmi+1)%ZMSG.length;zrot()}
+function zrot(){const e=$z('zmsg');e.style.opacity=0;setTimeout(()=>{e.textContent=ZMSG[zmi];e.style.opacity=1},reduce?0:300)}
+if(!reduce)setInterval(()=>{if(document.documentElement.dataset.v==='fit'&&!document.hidden){zmi=(zmi+1)%ZMSG.length;zrot()}},6000);
+
+const zf=$z('vFit');
+zf.addEventListener('click',e=>{
+ const b=e.target.closest('button,[data-zclose]');if(!b)return;const D=b.dataset;
+ if(D.zgo){$z(D.zgo).scrollIntoView({behavior:reduce?'auto':'smooth'});return}
+ if(D.zcat){zcat=D.zcat;$z('ztabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x.dataset.zcat===zcat));zgrid();return}
+ if(D.zp){zopen(D.zp);return}
+ if(D.zpr){cf.pr=D.zpr;$z('zpres').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.zpr===cf.pr));return}
+ if(D.zq){cf.q=Math.max(1,Math.min(99,cf.q+ +D.zq));zcalc();return}
+ if(b.id==='zadd'){zadd();return}
+ if('zclose' in D){zshow(b.closest('.zsh').id,false);return}
+ if(D.ze){const i=+D.ze;zopen(wk[i].id,i);return}
+ if(D.zd){const i=+D.zd;wk.splice(i+1,0,{...wk[i]});zlast=i+1;zsave();zrender(true);ztoast('Porción duplicada: ajusta sus gramos con Editar');return}
+ if(D.zx){wk.splice(+D.zx,1);zsave();zrender(true);ztoast('Eliminado');return}
+ if(b.id==='zbrev'){zsum();zshow('zsm',true);return}
+ if(b.id==='zclr'){if(!wk.length)return;wk=[];zsave();zrender();zshow('zsm',false);ztoast('Tu semana quedó vacía');return}
+ if(b.id==='zrepb'){const last=(zls('ao-fit-last',[])||[]).filter(zok);if(!last.length)return;last.forEach(nl=>{const i=wk.findIndex(l=>l.id===nl.id&&l.g===nl.g&&l.pr===nl.pr);if(i>=0)wk[i].q=Math.min(99,wk[i].q+nl.q);else wk.push({...nl})});zsave();zrender(true);ztoast('Agregamos tu último pedido');$z('zs3').scrollIntoView({behavior:reduce?'auto':'smooth'});return}
+});
+document.querySelectorAll('.zsh').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)zshow(s.id,false)}));
+addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.zsh.open').forEach(s=>zshow(s.id,false));if(e.key==='Enter'&&e.target.id==='zg'&&!$z('zadd').disabled){e.preventDefault();zadd()}});
+$z('zg').addEventListener('input',zcalc);
+['zfn','zfe','zfd','zfo'].forEach(i=>$z(i).addEventListener('input',zsum));
+$z('zwa').addEventListener('click',()=>{if(!wk.length)return;zss('ao-fit-last',wk.map(l=>({...l})));setTimeout(()=>zrender(),300)});
+zrender();
+}
+
 draw();
 const setView=()=>{const fit=location.hash==='#facil-fit';const was=document.documentElement.dataset.v;document.documentElement.dataset.v=fit?'fit':'menu';document.querySelectorAll('.sw a').forEach(a=>a.classList.toggle('on',a.dataset.v===(fit?'fit':'menu')));if(was&&was!==(fit?'fit':'menu')||location.hash==='#menu')scrollTo(0,0)};
 addEventListener('hashchange',setView);setView();
