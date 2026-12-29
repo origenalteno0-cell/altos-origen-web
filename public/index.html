@@ -418,6 +418,7 @@ html[data-v=fit] .cbar,html[data-v=fit] .fab{display:none!important}
       <label for="zfnu">Nutriólogo (opcional)<input id="zfnu" placeholder="Nombre de tu nutriólogo"></label>
       <label for="zfo">Notas<textarea id="zfo" placeholder="Ej. cortes delgados, sin grasa"></textarea></label>
       <label class="zchk" for="zfsv"><input type="checkbox" id="zfsv" checked>Guardar mis datos y mi pedido para repetirlo después</label>
+      <label class="zchk" for="zfpv"><input type="checkbox" id="zfpv">Acepto el&nbsp;<a href="/privacidad.html" target="_blank" rel="noopener" style="color:var(--zgd)">aviso de privacidad</a></label>
       <div class="zferr" id="zferr"></div>
     </div>
     <a class="zbtn zwa" id="zwa" href="#" target="_blank" rel="noopener">Pedir mi semana por WhatsApp</a>
@@ -1251,11 +1252,12 @@ $z('zg').addEventListener('input',zcalc);
 ['zfn','zft','zfe','zfd','zfo','zfnu','zfw','zfdt'].forEach(i=>$z(i).addEventListener('input',zsum));['zfw','zfdt','zfsv','zfe'].forEach(i=>$z(i).addEventListener('change',zsum));try{localStorage.removeItem('ao-fit-cb')}catch(e){}
 $z('zwa').addEventListener('click',e=>{
  if(!wk.length){e.preventDefault();return}
- const w=zwhen(),need=[];if(!w.ok)need.push(w.e);if(!$z('zfn').value.trim())need.push('Escribe tu nombre.');if(!$z('zfdw').hidden&&!$z('zfd').value.trim())need.push('Escribe tu dirección.');
+ const w=zwhen(),need=[];if(!w.ok)need.push(w.e);if(!$z('zfn').value.trim())need.push('Escribe tu nombre.');if(!$z('zfdw').hidden&&!$z('zfd').value.trim())need.push('Escribe tu dirección.');if(!$z('zfpv').checked)need.push('Acepta el aviso de privacidad.');
  if(need.length){e.preventDefault();$z('zferr').textContent=need.join(' ');return}
  zsum();
  const lines=wk.map(l=>({...l})),save=$z('zfsv').checked,now=Date.now();
  zss('ao-fit-last',lines);
+ try{const g=i=>$z(i).value.trim();const body=JSON.stringify({acepta:true,nombre:g('zfn'),whatsapp:g('zft'),entrega:$z('zfe').value,direccion:$z('zfdw').hidden?'':g('zfd'),cuando:w.t,nutriologo:g('zfnu'),notas:g('zfo'),productos:wk.map(l=>{const o=ZP[l.id];return{n:o.n,pr:l.pr||'',g:l.g||null,q:l.q,u:o.u?o.u[l.q===1?0:1]:'',sub:lsub(l)}}),porciones:zportions(),gramos:zgrams(),total:ztotal(),mensaje:zmsgtxt()});fetch('/api/pedido',{method:'POST',headers:{'content-type':'application/json'},body,keepalive:true}).catch(()=>{})}catch(err){}
  if(save){pf={n:$z('zfn').value.trim(),t:$z('zft').value.trim(),d:$z('zfd').value.trim(),nu:$z('zfnu').value.trim(),e:$z('zfe').value};zss('ao-fit-profile',pf);hist.unshift({at:now,lines,total:zpay()});hist=hist.slice(0,8);zss('ao-fit-hist',hist)}
  setTimeout(()=>{zshow('zsm',false);zrender();ztoast(save?'Pedido enviado y guardado':'Pedido enviado')},300);
 });

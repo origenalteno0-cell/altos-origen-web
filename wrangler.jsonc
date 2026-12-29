@@ -1,7 +1,9 @@
 {
   "name": "lingering-mouse-50b6",
+  "main": "src/index.js",
   "compatibility_date": "2026-12-27",
-  "assets": {
-    "directory": "./public"
-  }
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/admin", "/admin/*"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "altos-origen-pedidos", "database_id": "5c5ce0bd-5418-4d17-adfb-19c246470157" }
+  ]
 }
