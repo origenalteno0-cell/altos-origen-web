@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Menú digital animado de una carnicería, con una sección aparte llamada Fácil Fit para armar porciones a la medida, con su lista de precios por kilo en kits, res, pollo y cerdo, carne empacada al vacío para negocios, otros productos y entregas. Se consulta en el celular, con botones para pedir a domicilio por WhatsApp o llamada. Estilo elegante y luminoso en blanco, verde oscuro y cobre, con el logo de cabeza de toro, sello giratorio, cinta de avisos en movimiento y precios que se animan al aparecer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Cinzel:wght@500;700&family=Playfair+Display:ital,wght@0,500;1,500;1,600&family=Fira+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root,:root[data-theme]{color-scheme:light;--bg:#FFFFFF;--paper:#F4F4F4;--ink:#2C3B36;--soft:#6B7370;--cu:#9C6640;--line:#E4E6E5;--btn:#2C3B36;--btx:#FFFFFF}
@@ -179,21 +179,28 @@ html[data-v=fit] .sw a.on{background:#D23C17}
 .zbtn:active{transform:scale(.97)}
 .zbtn.ghost{background:#fff;color:var(--zi);box-shadow:none;border:1.5px solid var(--zl)}
 .zbtn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.zhero{padding:26px 0 8px}
-.zhg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:26px;align-items:center}
-.zkick{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--zgd);background:#fff;border-radius:999px;padding:6px 12px}
-.zkick i{width:8px;height:8px;border-radius:50%;background:var(--zg);animation:zp 1.8s infinite}
-@keyframes zp{50%{transform:scale(1.6);opacity:.4}}
-.zhero h1{font-size:clamp(44px,10.5vw,84px);margin:14px 0 14px}
-.zhero h1 em{font-style:normal;color:var(--zg)}
-.zhero p{font-size:18px;color:var(--zs);margin:0 0 22px;max-width:30em}
-.zben{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
-.zben li{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:600}
-.zben svg{width:24px;height:24px;color:var(--zg);flex:none}
-.zph{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/3;background:var(--zb2)}
-.zph img,.zph>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.zph .ztag{position:absolute;left:14px;bottom:14px;background:var(--zi);color:#fff;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:600}
-.zrep{margin-top:14px}
+.zhero{background:linear-gradient(#fff 0,#fff 78%,var(--zb) 100%);padding:64px 0 8px;margin-top:-68px;padding-top:132px;text-align:center;overflow:hidden}
+.zhc{display:flex;flex-direction:column;align-items:center}
+#vFit .zeye{font:600 clamp(15px,2vw,19px) Inter,system-ui,sans-serif;color:var(--zo);letter-spacing:-.01em;animation:zup .8s cubic-bezier(.2,.7,.2,1) both}
+#vFit .zhero h1{font:700 clamp(42px,8.4vw,84px)/1.04 Inter,-apple-system,system-ui,sans-serif;letter-spacing:-.04em;color:#1d1d1f;margin:14px auto 18px;max-width:13ch;text-wrap:balance;animation:zup .9s .08s cubic-bezier(.2,.7,.2,1) both}
+#vFit .zhero h1 em{font-style:normal;background:linear-gradient(100deg,#18A058 10%,#0F7A42 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#vFit .zhero p{font:400 clamp(19px,2.6vw,25px)/1.38 Inter,-apple-system,system-ui,sans-serif;letter-spacing:-.015em;color:#6e6e73;max-width:30ch;margin:0 auto;text-wrap:balance;animation:zup .9s .16s cubic-bezier(.2,.7,.2,1) both}
+.zcta{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;align-items:center;margin-top:30px;animation:zup .9s .24s cubic-bezier(.2,.7,.2,1) both}
+#vFit .zpill{min-height:50px;padding:0 28px;border:0;border-radius:980px;background:var(--zo);color:#fff;font:500 17px Inter,system-ui,sans-serif;letter-spacing:-.01em;cursor:pointer;transition:background .2s,transform .2s}
+.zpill:hover{background:var(--zod)}.zpill:active{transform:scale(.97)}
+#vFit .zlnk{background:none;border:0;padding:10px 0;color:var(--zgd);font:400 17px Inter,system-ui,sans-serif;letter-spacing:-.01em;cursor:pointer}
+.zlnk:hover{text-decoration:underline}.zlnk span{font-size:20px;margin-left:2px}
+.zhimg{position:relative;margin:52px auto 0;border-radius:28px;overflow:hidden;aspect-ratio:16/9;background:#f0ede8;animation:zimg 1.4s .2s cubic-bezier(.2,.7,.2,1) both}
+.zhimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:zzoom 2.4s .2s cubic-bezier(.2,.7,.2,1) forwards}
+@media(max-width:640px){.zhimg{aspect-ratio:4/3;border-radius:22px;margin-top:40px}}
+.zhl{display:grid;grid-template-columns:repeat(3,1fr);margin:44px auto 8px;max-width:900px;border-top:1px solid #d9d4ca}
+.zhl div{padding:22px 10px 6px;display:flex;flex-direction:column;gap:4px}
+.zhl div+div{border-left:1px solid #d9d4ca}
+#vFit .zhl b{font:600 clamp(20px,3.4vw,30px) Inter,system-ui,sans-serif;letter-spacing:-.03em;color:#1d1d1f}
+#vFit .zhl span{font:400 clamp(13px,1.8vw,16px)/1.35 Inter,system-ui,sans-serif;color:#6e6e73}
+@keyframes zup{from{opacity:0;transform:translateY(18px)}}
+@keyframes zimg{from{opacity:0;transform:translateY(30px)}}
+@keyframes zzoom{to{transform:scale(1)}}
 .zsec{padding:34px 0 6px;scroll-margin-top:80px}
 .zst{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .zst b{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--zi);color:#fff;font:800 20px 'Barlow Condensed',sans-serif;flex:none}
@@ -335,21 +342,24 @@ html[data-v=fit] .cbar,html[data-v=fit] .fab{display:none!important}
 @media (prefers-reduced-motion:reduce){#vFit *,#vFit *::before{animation:none!important;transition:none!important}}
 </style>
 
-<section class="zhero"><div class="zw zhg">
-  <div>
-    <span class="zkick"><i></i><span id="zkt">Fácil Fit · Propósitos 2027</span></span>
-    <h1 class="zh">Grandes resultados comienzan con <em>pequeños hábitos.</em></h1>
+<section class="zhero">
+  <div class="zw zhc">
+    <span class="zeye" id="zkt">Fácil Fit · Propósitos 2027</span>
+    <h1>Grandes resultados comienzan con <em>pequeños hábitos.</em></h1>
     <p>Nosotros preparamos tus porciones. Tú enfócate en tus objetivos.</p>
-    <button type="button" class="zbtn" data-zgo="zs1">Prepara tu semana</button>
-    <div class="zacc"><button type="button" class="zbtn ghost" id="zpfo">Mi cuenta</button><span id="zrep" hidden><button type="button" class="zbtn ghost" id="zrepb">↻ Repetir mi último pedido</button></span></div>
-    <ul class="zben">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Porciones a tu medida</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="13" rx="3"/><path d="M4 10h16M9 3v3M15 3v3"/></svg>Proteínas listas para cocinar</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Menos tiempo, más constancia</li>
-    </ul>
+    <div class="zcta">
+      <button type="button" class="zpill" data-zgo="zs1">Prepara tu semana</button>
+      <button type="button" class="zlnk" id="zpfo">Mi cuenta <span aria-hidden="true">›</span></button>
+      <span id="zrep" hidden><button type="button" class="zlnk" id="zrepb">Repetir mi último pedido <span aria-hidden="true">›</span></button></span>
+    </div>
   </div>
-  <div class="zph" id="zhph"><span class="ztag">Tú eliges los gramos · nosotros pesamos</span></div>
-</div></section>
+  <div class="zw"><div class="zhimg" id="zhph"></div></div>
+  <div class="zw"><div class="zhl">
+    <div><b>Tú eliges</b><span>los gramos de cada porción</span></div>
+    <div><b>Al vacío</b><span>porciones de más de 250 g</span></div>
+    <div><b>Cada lunes</b><span>o con 24 h de anticipación</span></div>
+  </div></div>
+</section>
 
 <section class="zsec" id="zs1"><div class="zw">
   <div class="zst"><b>1</b><h2 class="zh">Elige tu proteína</h2></div>
