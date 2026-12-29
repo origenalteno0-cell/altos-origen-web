@@ -345,11 +345,11 @@ html[data-v=fit] .cbar,html[data-v=fit] .fab{display:none!important}
     <div><h3 class="zh" id="zcft">Producto</h3><div class="zpk" id="zcfp"></div></div>
     <div id="zprw"><span class="zlab">Presentación</span><div class="zchips" id="zpres"></div></div>
     <div class="zin2">
-      <div><label class="zlab" for="zg">Gramos por porción</label><div class="zgi"><input id="zg" type="number" inputmode="numeric" min="30" max="3000" step="1" placeholder="Ej. 180"><span>g</span></div><div class="zerr" id="zge"></div></div>
+      <div id="zgw"><label class="zlab" for="zg" id="zgl">Gramos por porción</label><div class="zgi"><input id="zg" type="number" inputmode="numeric" min="30" max="3000" step="1" placeholder="Ej. 180"><span>g</span></div><div class="zerr" id="zge"></div></div>
       <div><span class="zlab" id="zql">Porciones</span><div class="zqs" role="group" aria-labelledby="zql"><button type="button" data-zq="-1" aria-label="Una porción menos">−</button><output id="zq">5</output><button type="button" data-zq="1" aria-label="Una porción más">+</button></div></div>
     </div>
     <div id="zpkg"></div>
-    <div class="zcalc"><div>Por porción<b id="zcpp">—</b></div><div>Peso total<b id="zckg">—</b></div><div class="zct">Subtotal<b id="zcst">—</b></div></div>
+    <div class="zcalc"><div><span id="zcl1">Por porción</span><b id="zcpp">—</b></div><div><span id="zcl2">Peso total</span><b id="zckg">—</b></div><div class="zct">Subtotal<b id="zcst">—</b></div></div>
     <button type="button" class="zbtn" id="zadd" disabled>Agregar a mi semana</button>
     <p class="zraw" style="margin:0">Gramajes de producto crudo. El peso final puede variar ligeramente.</p>
   </div>
@@ -994,65 +994,92 @@ const PH={hero:['1762631934518-f75e233413ca',fp(.5,.5,1,900)],pollo:['1676471759
 const pimg=(k,alt,c='ph4')=>`<img class="${c}" src="${U(...PH[k])}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="this.remove()">`;
 /* Fácil Fit: arma tu semana */
 {
-const ZC={res:['Bistec','Bistec especial','Molida de res','Chuleta de res','Bandera','Costilla deshuesada','Arrachera marinada','Rib eye','New York','Top sirloin','Picaña','Filete de res'],pollo:['Filete de pollo','Pechuga sin hueso','Pechuga con hueso','Pierna y muslo'],cerdo:['Lomo de cerdo','Lomo chico','Pierna de cerdo','Costilla de cerdo','Molida cerdo','Molida mixta']};
-const ZPRES={'Bistec':['Bistec','Picado','Fajitas'],'Bistec especial':['Bistec','Picado','Fajitas'],'Bandera':['Bistec','Picada'],'Filete de pollo':['Filete','Picado','Fajitas'],'Pechuga sin hueso':['Filete','Picada','Fajitas'],'Lomo de cerdo':['Bisteces','Trozo','Picado'],'Lomo chico':['Bisteces','Trozo','Picado'],'Pierna de cerdo':['Bisteces','Trozo']};
-const ZFINO=new Set(['Rib eye','New York','Top sirloin','Picaña','Filete de res']);
+const ZDEF=[
+ ['res','Bistec','Bistec',{pres:['Bistec','Picado','Fajitas'],ph:'bistec'}],
+ ['res','Bistec especial (sirloin)','Bistec especial',{pres:['Bistec','Picado','Fajitas'],ph:'sirl'}],
+ ['res','Molida de res magra','Molida de res',{ph:'molres'}],
+ ['res','Cocido','Cocido',{ph:'cocido'}],
+ ['res','Arrachera marinada','Arrachera marinada',{pres:['Entera','Picada','Fajitas'],ph:'arra'}],
+ ['res','Filete de res','Filete de res',{pres:['Medallones','Entero','Picado'],cut:1,ph:'filete'}],
+ ['res','Rib eye','Rib eye',{cut:1,ph:'ribeye'}],
+ ['res','New York','New York',{cut:1,ph:'cortes'}],
+ ['res','Top sirloin','Top sirloin',{cut:1,ph:'cortes'}],
+ ['res','Picaña','Picaña',{cut:1,ph:'cortes'}],
+ ['pollo','Pechuga sin hueso','Pechuga sin hueso',{pres:['Filete','Entera','Picada'],ph:'pech'}],
+ ['pollo','Pollo marinado estilo fajitas',190,{ph:'fajpollo'}],
+ ['cerdo','Lomo de cerdo','Lomo de cerdo',{pres:['Bisteces','Entero','Picado'],ph:'lomo'}],
+ ['cerdo','Pierna de cerdo','Pierna de cerdo',{pres:['Bisteces','Entera','Picada'],ph:'pierna'}],
+ ['cerdo','Lomo adobado estilo pastor',null,{pres:['Bisteces','Picado'],ph:'pastor'}],
+ ['cerdo','Molida mixta','Molida mixta',{d:'Res y cerdo',ph:'molcer'}],
+ ['huevo','Huevo entero de libre pastoreo',60,{u:['docena','docenas'],ph:'huevoc'}],
+ ['huevo','Huevo blanco',45,{u:['cono','conos'],ph:'huevob'}]
+];
+const ZPH={bistec:['1613454320437-0c228c8b1723',fp(.5,.55,1.2)],sirl:['1602470521006-59ab77068b0d',fp(.5,.5,1)],molres:PH.molres,cocido:['1560883389-3bd36d16d021',fp(.25,.5,1.5)],arra:['1666013942642-b7b54ecafd7d',fp(.55,.5,1.25)],filete:['1602470521007-20293bd1fd31',fp(.5,.5,1)],ribeye:['1690983322025-aab4f95a0269',fp(.5,.5,1.1)],cortes:['1690983323238-0b91789e1b5a',fp(.5,.5,1.35)],pech:['1633096013004-e2cb4023b560',fp(.29,.5,2.3)],fajpollo:['1682991136736-a2b44623eeba',fp(.58,.5,1.3)],lomo:['1588347785102-2944ba63d0c3',fp(.52,.6,1.35)],pierna:['1579636858754-c1048da9c361',fp(.57,.55,2.2)],pastor:['1607623814075-e51df1bdc82f',fp(.31,.68,2.6)],molcer:PH.molcer,huevoc:['1506976785307-8732e854ad03',fp(.5,.5,1)],huevob:['1588083402307-ad42a3870779',fp(.6,.5,1)],hero:['1607623814075-e51df1bdc82f',fp(.5,.55,1,900)]};
 const ZCOL={res:'#E2553B',pollo:'#F2B33D',cerdo:'#E78AA6'};
 const ZMSG=['El progreso comienza con la preparación.','La constancia se construye todos los días.','Tu próxima semana empieza hoy.','Menos tiempo preparando, más tiempo para ti.','Cada pequeño hábito cuenta.'];
 const ZP={};
-lists.filter(l=>ZC[l.id]).forEach(l=>ZC[l.id].forEach(n=>{const it=l.items.find(x=>x[1]===n);if(it&&it[3]>0)ZP[l.id+':'+n]={id:l.id+':'+n,cat:l.id,n:n==='Molida cerdo'?'Molida de cerdo':n,p:it[3],pres:ZPRES[n]||null}}));
-const zph=o=>o.cat==='pollo'?'pollo':o.cat==='cerdo'?(/Molida/.test(o.n)?'molcer':'lomo'):/Molida/.test(o.n)?'molres':ZFINO.has(o.n)?'fino':'bistec';
-const zpic=(o,c='')=>meal(zph(o)==='fino'?'bistec':zph(o),'#EAE0CE')+pimg(zph(o),o.n,c);
+ZDEF.forEach(([cat,n,src,x])=>{let p=src;if(typeof src==='string'){const l=lists.find(l=>l.id===cat);const it=l&&l.items.find(i=>i[1]===src);p=it&&it[3]>0?it[3]:null}ZP[cat+':'+n]={id:cat+':'+n,cat,n,p,pres:x.pres||null,cut:!!x.cut,u:x.u||null,d:x.d||'',ph:x.ph}});
+const zpic=(o,c='')=>`<img class="${c}" src="${U(...ZPH[o.ph])}" alt="${esc(o.n)}" loading="lazy" decoding="async" onerror="this.remove()">`;
 const zr2=v=>Math.round(v*100)/100;
 const zkg=g=>{const k=g/1000;return (k<1?Math.round(g)+' g':(+k.toFixed(2)).toLocaleString('es-MX')+' kg')};
 const zvac=g=>g>250;
 const zbadge=g=>zvac(g)?'<span class="zbad v">✓ Empacado individual al vacío</span>':'<span class="zbad i">Porción individual</span>';
 const zls=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
 const zss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const zok=l=>l&&ZP[l.id]&&Number.isInteger(l.g)&&l.g>=30&&l.g<=3000&&Number.isInteger(l.q)&&l.q>=1&&l.q<=99&&(!l.pr||(ZP[l.id].pres||[]).includes(l.pr));
+const zrng=o=>o.cut?[250,350]:[30,3000];
+const zuq=(o,q)=>q+' '+o.u[q===1?0:1];
+const zmo=v=>v==null?'Por confirmar':money(v);
+const zok=l=>{const o=l&&ZP[l.id];if(!o||!Number.isInteger(l.q)||l.q<1||l.q>99)return false;if(o.u)return l.g===0&&!l.pr;const[a,b]=zrng(o);return Number.isInteger(l.g)&&l.g>=a&&l.g<=b&&(!l.pr||(o.pres||[]).includes(l.pr))};
 let wk=zls('ao-fit-week',[]);if(!Array.isArray(wk))wk=[];wk=wk.filter(zok);
 const zsave=()=>zss('ao-fit-week',wk);
 const $z=i=>document.getElementById(i);
-const lsub=l=>zr2(ZP[l.id].p*l.g*l.q/1000);
-const lpp=l=>zr2(ZP[l.id].p*l.g/1000);
-const zportions=()=>wk.reduce((a,l)=>a+l.q,0);
-const zgrams=()=>wk.reduce((a,l)=>a+l.g*l.q,0);
-const ztotal=()=>zr2(wk.reduce((a,l)=>a+lsub(l),0));
+const lsub=l=>{const o=ZP[l.id];if(o.p==null)return null;return zr2(o.u?o.p*l.q:o.p*l.g*l.q/1000)};
+const lpp=l=>{const o=ZP[l.id];if(o.p==null)return null;return o.u?o.p:zr2(o.p*l.g/1000)};
+const zmeat=()=>wk.filter(l=>!ZP[l.id].u);
+const zunits=()=>{const m={};wk.filter(l=>ZP[l.id].u).forEach(l=>{const u=ZP[l.id].u;m[u[0]]=m[u[0]]||{u,q:0};m[u[0]].q+=l.q});return Object.values(m).map(x=>x.q+' '+x.u[x.q===1?0:1]).join(' y ')};
+const ztbd=()=>wk.some(l=>ZP[l.id].p==null);
+const zportions=()=>zmeat().reduce((a,l)=>a+l.q,0);
+const zgrams=()=>zmeat().reduce((a,l)=>a+l.g*l.q,0);
+const ztotal=()=>zr2(wk.reduce((a,l)=>a+(lsub(l)||0),0));
+const zcount=()=>{const P=zportions(),u=zunits();return [P?P+(P===1?' porción':' porciones'):'',u].filter(Boolean).join(' + ')||'0 porciones'};
 let zcat='res',zmi=0;
 
 /* Paso 1 */
-$z('ztabs').innerHTML=[['res','Res'],['pollo','Pollo'],['cerdo','Cerdo']].map(([k,t])=>`<button type="button" role="tab" data-zcat="${k}" aria-selected="${k===zcat}">${t}</button>`).join('');
+$z('ztabs').innerHTML=[['res','Res'],['pollo','Pollo'],['cerdo','Cerdo'],['huevo','Huevo']].map(([k,t])=>`<button type="button" role="tab" data-zcat="${k}" aria-selected="${k===zcat}">${t}</button>`).join('');
+const zplab=o=>o.p==null?'Precio por confirmar':o.u?`$${o.p} / ${o.u[0]}`:`$${o.p} / kg`;
 function zgrid(){
  const ps=Object.values(ZP).filter(o=>o.cat===zcat);
- $z('zgrid').innerHTML=ps.map((o,i)=>{const n=wk.filter(l=>l.id===o.id).reduce((a,l)=>a+l.q,0);return `<button type="button" class="zcard" data-zp="${esc(o.id)}" style="animation-delay:${i*40}ms" aria-label="${esc(o.n)}, $${o.p} por kilo. Elegir porciones"><span class="zci">${zpic(o)}${n?`<span class="zcnt">${n} en tu semana</span>`:''}<span class="zplus" aria-hidden="true">+</span></span><span class="zcb"><b>${esc(o.n)}</b><span>$${o.p} / kg</span></span></button>`}).join('');
+ $z('zgrid').innerHTML=ps.map((o,i)=>{const n=wk.filter(l=>l.id===o.id).reduce((a,l)=>a+l.q,0);return `<button type="button" class="zcard" data-zp="${esc(o.id)}" style="animation-delay:${i*40}ms" aria-label="${esc(o.n)}, ${zplab(o)}. Elegir"><span class="zci">${zpic(o)}${n?`<span class="zcnt">${o.u?zuq(o,n):n} en tu semana</span>`:''}<span class="zplus" aria-hidden="true">+</span></span><span class="zcb"><b>${esc(o.n)}</b>${o.d?`<small style="display:block;font-size:12px;opacity:.7">${esc(o.d)}</small>`:''}<span>${zplab(o)}</span>${o.cut?'<small style="display:block;font-size:11.5px;opacity:.75;margin-top:2px">Piezas de 250 a 350 g</small>':''}</span></button>`}).join('');
 }
-$z('zhph').insertAdjacentHTML('afterbegin',meal('pollo','#EAE0CE')+`<img src="${U(...PH.hero)}" alt="Plato de pollo a la parrilla con arroz y verduras" decoding="async" onerror="this.remove()">`);
+$z('zhph').insertAdjacentHTML('afterbegin',`<img src="${U(...ZPH.hero)}" alt="Cortes de carne cruda sobre tabla de madera" decoding="async" onerror="this.remove()">`);
 
 /* Paso 2: configurador */
 const cf={o:null,pr:null,q:5,edit:-1};
 let zlast=null;
 function zopen(id,edit=-1){
  const o=ZP[id];if(!o)return;const l=edit>=0?wk[edit]:null;
- cf.o=o;cf.edit=edit;cf.pr=l?l.pr:(o.pres?o.pres[0]:null);cf.q=l?l.q:5;
+ cf.o=o;cf.edit=edit;cf.pr=l?l.pr:(o.pres?o.pres[0]:null);cf.q=l?l.q:(o.u?1:5);
  $z('zcfph').querySelectorAll('img,svg').forEach(e=>e.remove());$z('zcfph').insertAdjacentHTML('beforeend',zpic(o));
- $z('zcft').textContent=o.n;$z('zcfp').textContent=`$${o.p} por kg`+(ZFINO.has(o.n)?' · corte fino':'');
+ $z('zcft').textContent=o.n;$z('zcfp').textContent=(o.p==null?'Precio por confirmar':o.u?`$${o.p} por ${o.u[0]}`:`$${o.p} por kg`)+(o.cut?' · piezas de 250 a 350 g':'')+(o.d?' · '+o.d:'');
+ const[ga,gb]=zrng(o);$z('zg').min=ga;$z('zg').max=gb;$z('zgw').hidden=!!o.u;$z('zql').textContent=o.u?'Cantidad ('+o.u[1]+')':o.cut?'Piezas':'Porciones';$z('zcl1').textContent=o.u?'Precio c/u':o.cut?'Por pieza (aprox.)':'Por porción';$z('zcl2').textContent=o.u?'Cantidad':'Peso total';$z('zgl').textContent=o.cut?'Gramos por pieza (250 a 350)':'Gramos por porción';
  $z('zprw').hidden=!o.pres;$z('zpres').innerHTML=(o.pres||[]).map(p=>`<button type="button" data-zpr="${esc(p)}" aria-pressed="${p===cf.pr}">${esc(p)}</button>`).join('');
- $z('zg').value=l?l.g:'';$z('zq').textContent=cf.q;
+ $z('zg').value=l&&!o.u?l.g:(o.cut?300:'');$z('zq').textContent=cf.q;
  $z('zadd').textContent=edit>=0?'Guardar cambios':'Agregar a mi semana';
- zcalc();zshow('zcf',true);setTimeout(()=>{if(!l)$z('zg').focus({preventScroll:true})},380);
+ zcalc();zshow('zcf',true);setTimeout(()=>{if(!l&&!o.u&&!o.cut)$z('zg').focus({preventScroll:true})},380);
 }
 const zgv=()=>{const s=$z('zg').value.trim();if(s==='')return null;const v=+s;return Number.isFinite(v)?Math.round(v):NaN};
 function zcalc(){
- const g=zgv(),o=cf.o,ok=Number.isInteger(g)&&g>=30&&g<=3000;
- $z('zge').textContent=g===null?'':(ok?'':'Escribe entre 30 y 3000 g');
- $z('zq').textContent=cf.q;
- $z('zpkg').innerHTML=ok?zbadge(g)+(zvac(g)?'':' <span class="zraw" style="display:inline">Se prepara por separado; el vacío no está garantizado.</span>'):'';
+ const o=cf.o;$z('zq').textContent=cf.q;
+ if(o.u){$z('zge').textContent='';$z('zpkg').innerHTML='';$z('zcpp').textContent=zmo(o.p);$z('zckg').textContent=zuq(o,cf.q);$z('zcst').textContent=zmo(o.p==null?null:zr2(o.p*cf.q));$z('zadd').disabled=false;return}
+ const g=zgv(),[ga,gb]=zrng(o),ok=Number.isInteger(g)&&g>=ga&&g<=gb;
+ $z('zge').textContent=g===null?'':(ok?'':`Escribe entre ${ga} y ${gb} g`);
+ $z('zpkg').innerHTML=ok?zbadge(g)+(zvac(g)?'':' <span class="zraw" style="display:inline">Se prepara por separado; el vacío no está garantizado.</span>')+(o.cut?'<span class="zraw" style="display:block">Cada pieza pesa entre 250 y 350 g: la cantidad y el precio pueden variar un poco.</span>':''):'';
  if(!ok){$z('zcpp').textContent='—';$z('zckg').textContent='—';$z('zcst').textContent='—';$z('zadd').disabled=true;return}
- $z('zcpp').textContent=money(zr2(o.p*g/1000));$z('zckg').textContent=zkg(g*cf.q);$z('zcst').textContent=money(zr2(o.p*g*cf.q/1000));$z('zadd').disabled=false;
+ $z('zcpp').textContent=zmo(o.p==null?null:zr2(o.p*g/1000));$z('zckg').textContent=zkg(g*cf.q);$z('zcst').textContent=zmo(o.p==null?null:zr2(o.p*g*cf.q/1000));$z('zadd').disabled=false;
 }
 function zadd(){
- const g=zgv();if(!(Number.isInteger(g)&&g>=30&&g<=3000))return;
- const nl={id:cf.o.id,g,q:cf.q,pr:cf.pr};
+ let g=0;if(!cf.o.u){g=zgv();const[ga,gb]=zrng(cf.o);if(!(Number.isInteger(g)&&g>=ga&&g<=gb))return}
+ const nl={id:cf.o.id,g,q:cf.q,pr:cf.o.u?null:cf.pr};
  if(cf.edit>=0){wk[cf.edit]=nl;zlast=cf.edit}
  else{const i=wk.findIndex(l=>l.id===nl.id&&l.g===nl.g&&l.pr===nl.pr);if(i>=0){wk[i].q=Math.min(99,wk[i].q+nl.q);zlast=i}else{wk.push(nl);zlast=wk.length-1}}
  zsave();zshow('zcf',false);zrender(true);ztoast(cf.edit>=0?'Cambios guardados':'¡Agregado a tu semana!');
@@ -1062,15 +1089,15 @@ function zadd(){
 function zrender(bump){
  zgrid();
  const P=zportions(),G=zgrams(),T=ztotal();
- $z('zmt').textContent=P?'¡Tu semana está tomando forma!':'Tu semana empieza aquí';
- $z('zsp').textContent=P;$z('zsk').textContent=zkg(G);$z('zst').textContent=money(T);
+ $z('zmt').textContent=wk.length?'¡Tu semana está tomando forma!':'Tu semana empieza aquí';
+ $z('zsp').textContent=P;$z('zsk').textContent=zkg(G);$z('zst').textContent=money(T)+(ztbd()?'*':'');
  if(bump&&!reduce)['zsp','zsk','zst'].forEach(i=>{const e=$z(i);e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')});
- const dots=[];wk.forEach(l=>{for(let i=0;i<l.q;i++)dots.push(ZCOL[ZP[l.id].cat])});
+ const dots=[];zmeat().forEach(l=>{for(let i=0;i<l.q;i++)dots.push(ZCOL[ZP[l.id].cat])});
  $z('zdots').innerHTML=dots.slice(0,70).map((c,i)=>`<i style="background:${c};animation-delay:${Math.min(i,30)*15}ms"></i>`).join('')+(dots.length>70?`<small>+${dots.length-70}</small>`:'');
- $z('zlist').innerHTML=wk.length?wk.map((l,i)=>{const o=ZP[l.id];return `<article class="zli"${i===zlast?'':' style="animation:none"'}><span class="zth">${zpic(o)}</span><div><h4>${esc(o.n)}${l.pr?` · <span style="font-weight:500">${esc(l.pr)}</span>`:''}</h4><div class="zmeta">${l.g} g × ${l.q} ${l.q===1?'porción':'porciones'} · ${zkg(l.g*l.q)}</div><div class="zrow">${zbadge(l.g)}<span class="zsub">${money(lsub(l))}</span></div></div><div class="zact"><button type="button" data-ze="${i}" aria-label="Editar ${esc(o.n)} ${l.g} g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Editar</button><button type="button" data-zd="${i}" aria-label="Duplicar ${esc(o.n)} ${l.g} g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Duplicar</button><button type="button" data-zx="${i}" aria-label="Eliminar ${esc(o.n)} ${l.g} g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>Eliminar</button></div></article>`}).join(''):'<div class="zempty">Aún no agregas porciones. Elige una proteína arriba y escribe tus gramos.</div>';
+ $z('zlist').innerHTML=wk.length?wk.map((l,i)=>{const o=ZP[l.id];return `<article class="zli"${i===zlast?'':' style="animation:none"'}><span class="zth">${zpic(o)}</span><div><h4>${esc(o.n)}${l.pr?` · <span style="font-weight:500">${esc(l.pr)}</span>`:''}</h4><div class="zmeta">${o.u?zuq(o,l.q)+' · '+zmo(o.p)+' c/u':`${l.g} g × ${l.q} ${o.cut?(l.q===1?'pieza':'piezas'):(l.q===1?'porción':'porciones')} · ${zkg(l.g*l.q)}`}</div><div class="zrow">${o.u?'':zbadge(l.g)}<span class="zsub">${zmo(lsub(l))}</span></div></div><div class="zact"><button type="button" data-ze="${i}" aria-label="Editar ${esc(o.n)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Editar</button><button type="button" data-zd="${i}" aria-label="Duplicar ${esc(o.n)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Duplicar</button><button type="button" data-zx="${i}" aria-label="Eliminar ${esc(o.n)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>Eliminar</button></div></article>`}).join(''):'<div class="zempty">Aún no agregas porciones. Elige una proteína arriba y escribe tus gramos.</div>';
  zlast=null;
- $z('zbar').classList.toggle('on',P>0);
- $z('zbp').textContent=P+(P===1?' porción':' porciones');$z('zbt').textContent=zkg(G)+' · '+money(T);
+ $z('zbar').classList.toggle('on',wk.length>0);
+ $z('zbp').textContent=zcount();$z('zbt').textContent=(G?zkg(G)+' · ':'')+money(T)+(ztbd()?' + por confirmar':'');
  $z('zrep').hidden=!(zls('ao-fit-last',[])||[]).filter(zok).length;
  zsum();
 }
@@ -1078,14 +1105,14 @@ function zfeno(){const v=$z('zfe').value;$z('zfdw').hidden=v.startsWith('Recoger
 function zmsgtxt(){
  const g=i=>$z(i).value.trim();
  let t='Hola, quiero pedir mi semana Fácil Fit:\n\n';
- wk.forEach(l=>{const o=ZP[l.id];t+=`• ${o.n}${l.pr?' ('+l.pr+')':''}\n   ${l.q} ${l.q===1?'porción':'porciones'} de ${l.g} g · ${zkg(l.g*l.q)} · ${zvac(l.g)?'Empacado individual al vacío':'Porción individual'}\n   ${money(lpp(l))} c/u · Subtotal ${money(lsub(l))}\n`});
- t+=`\nTotal: ${zportions()} porciones · ${zkg(zgrams())} · ${money(ztotal())} (aprox.)\nGramajes en crudo.\n`;
+ wk.forEach(l=>{const o=ZP[l.id];if(o.u){t+=`• ${o.n}\n   ${zuq(o,l.q)} · ${zmo(o.p)} c/u · Subtotal ${zmo(lsub(l))}\n`;return}t+=`• ${o.n}${l.pr?' ('+l.pr+')':''}\n   ${l.q} ${o.cut?(l.q===1?'pieza':'piezas'):(l.q===1?'porción':'porciones')} de ${l.g} g · ${zkg(l.g*l.q)} · ${zvac(l.g)?'Empacado individual al vacío':'Porción individual'}\n   ${lpp(l)==null?'Precio por confirmar':money(lpp(l))+' c/u · Subtotal '+money(lsub(l))}\n`});
+ const G=zgrams();t+=`\nTotal: ${zcount()}${G?' · '+zkg(G):''} · ${money(ztotal())} (aprox.)${ztbd()?' + productos con precio por confirmar':''}\n`;if(G)t+='Gramajes en crudo.\n';if(wk.some(l=>ZP[l.id].cut))t+='Cortes en piezas de 250 a 350 g: el peso y el precio pueden variar.\n';
  if(g('zfn'))t+=`\nNombre: ${g('zfn')}`;t+=`\nEntrega: ${$z('zfe').value}`;if(g('zfd')&&!$z('zfdw').hidden)t+=`\nDirección: ${g('zfd')}`;if(g('zfo'))t+=`\nNotas: ${g('zfo')}`;
  return t;
 }
 function zsum(){
- $z('zsl').innerHTML=wk.map(l=>{const o=ZP[l.id];return `<div class="zsr"><div>${esc(o.n)}${l.pr?' · '+esc(l.pr):''}<small>${l.q} × ${l.g} g · ${zkg(l.g*l.q)} · ${zvac(l.g)?'Al vacío':'Porción individual'}</small></div><b>${money(lsub(l))}</b></div>`}).join('');
- $z('zsn').textContent=`${zportions()} porciones · ${zkg(zgrams())}`;$z('zstt').textContent=money(ztotal());
+ $z('zsl').innerHTML=wk.map(l=>{const o=ZP[l.id];return `<div class="zsr"><div>${esc(o.n)}${l.pr?' · '+esc(l.pr):''}<small>${o.u?zuq(o,l.q):`${l.q} × ${l.g} g · ${zkg(l.g*l.q)} · ${zvac(l.g)?'Al vacío':'Porción individual'}`}</small></div><b>${zmo(lsub(l))}</b></div>`}).join('');
+ $z('zsn').textContent=zcount()+(zgrams()?' · '+zkg(zgrams()):'');$z('zstt').textContent=money(ztotal())+(ztbd()?' + por confirmar':'');
  zfeno();$z('zwa').href='https://wa.me/523334049756?text='+encodeURIComponent(zmsgtxt());
 }
 
@@ -1107,7 +1134,7 @@ zf.addEventListener('click',e=>{
  if(b.id==='zadd'){zadd();return}
  if('zclose' in D){zshow(b.closest('.zsh').id,false);return}
  if(D.ze){const i=+D.ze;zopen(wk[i].id,i);return}
- if(D.zd){const i=+D.zd;wk.splice(i+1,0,{...wk[i]});zlast=i+1;zsave();zrender(true);ztoast('Porción duplicada: ajusta sus gramos con Editar');return}
+ if(D.zd){const i=+D.zd;wk.splice(i+1,0,{...wk[i]});zlast=i+1;zsave();zrender(true);ztoast(ZP[wk[i].id].u?'Duplicado':'Porción duplicada: ajusta sus gramos con Editar');return}
  if(D.zx){wk.splice(+D.zx,1);zsave();zrender(true);ztoast('Eliminado');return}
  if(b.id==='zbrev'){zsum();zshow('zsm',true);return}
  if(b.id==='zclr'){if(!wk.length)return;wk=[];zsave();zrender();zshow('zsm',false);ztoast('Tu semana quedó vacía');return}
