@@ -403,7 +403,7 @@ html[data-v=fit] .cbar,html[data-v=fit] .fab{display:none!important}
   </div>
   <div class="zfaq">
     <h3 class="zh">Antes de pedir</h3>
-    <details><summary>¿Cuándo pedir?</summary><div><p>Pedido semanal para recibir <b>cada lunes</b>, o entre semana (lunes a viernes) pidiendo con <b>1 día de anticipación</b>.</p><p>Tú eliges un horario de 2 horas para recibir. Tepatitlán: de 8:00 am a 3:00 pm. San José de Gracia: de 5:00 a 7:00 pm.</p></div></details>
+    <details><summary>¿Cuándo pedir?</summary><div><p>Pedido semanal para recibir <b>cada lunes</b>, o entre semana (lunes a viernes) pidiendo con <b>1 día de anticipación</b>.</p><p>Tú eliges un horario de 2 horas para recibir. Tepatitlán a domicilio: de 7:30 am a 3:30 pm. San José de Gracia: de 5:00 a 7:00 pm.</p></div></details>
     <details><summary>Empaque</summary><div><p>Porciones de <b>más de 250 g</b>: empacado individual al vacío.</p><p>Porciones de <b>250 g o menos</b>: bolsa regular.</p><p>Todos los gramajes son de producto crudo.</p></div></details>
     <details><summary>Pago y envío</summary><div><p>Transferencia o efectivo. En el local también aceptamos tarjeta con terminal.</p><p>Te confirmamos el total y el costo de envío por WhatsApp antes de preparar tu pedido.</p></div></details>
     <details><summary>Cómo conservar</summary><div><p>Refrigerador: res y cerdo, 3 a 5 días; pollo y molidas, 1 a 2 días.</p><p>Congelador: para mejor calidad, úsala dentro de 3 meses. Descongela en el refrigerador, nunca a temperatura ambiente.</p><p><a href="https://www.tiktok.com/@altos.origen/video/7715998756906224903" target="_blank" rel="noopener">¿Por qué cambia de color la carne al vacío? ›</a></p></div></details>
@@ -1206,7 +1206,7 @@ function zrender(bump){
  $z('zrep').hidden=!(zls('ao-fit-last',[])||[]).filter(zok).length;
  zsum();
 }
-function zfeno(){const v=$z('zfe').value;$z('zfdw').hidden=v.startsWith('Recoger');$z('zfeno').textContent=v.includes('San José')?'En San José de Gracia entregamos a domicilio de lunes a viernes después de las 5:00 pm, y sábado y domingo a las 11:00 am (pide antes de las 9:00 am o un día antes).':v.includes('Tepatitlán')?'En Tepatitlán entregamos a domicilio todos los días, de 8:00 am a 3:00 pm.':'Puedes recoger tu pedido de 7:30 am a 4:00 pm.'}
+function zfeno(){const v=$z('zfe').value;$z('zfdw').hidden=v.startsWith('Recoger');$z('zfeno').textContent=v.includes('San José')?'En San José de Gracia entregamos a domicilio de lunes a viernes después de las 5:00 pm, y sábado y domingo a las 11:00 am (pide antes de las 9:00 am o un día antes).':v.includes('Tepatitlán')?'En Tepatitlán entregamos a domicilio todos los días, de 7:30 am a 3:30 pm.':'Puedes recoger tu pedido de 7:30 am a 4:00 pm.'}
 let pf=zls('ao-fit-profile',{});if(typeof pf!=='object'||!pf)pf={};
 let hist=zls('ao-fit-hist',[]);if(!Array.isArray(hist))hist=[];
 if(!hist.length){const ol=(zls('ao-fit-last',[])||[]).filter(zok);if(ol.length)hist=[{at:Date.now(),lines:ol,total:0}]}
@@ -1215,8 +1215,8 @@ const zymd=d=>d.getFullYear()+'-'+zpad(d.getMonth()+1)+'-'+zpad(d.getDate());
 const zfmtd=ymd=>{const[y,m,d]=ymd.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})};
 function ztom(){const t=new Date();t.setHours(0,0,0,0);t.setDate(t.getDate()+1);return t}
 function zmin(){const t=ztom();while(t.getDay()===0||t.getDay()===6)t.setDate(t.getDate()+1);return t}
-const zh12=h=>{const x=h>12?h-12:h;return x+':00 '+(h<12?'am':'pm')};
-function zslots(){const e=$z('zfe').value,r=[];if(/San Jos/.test(e))return[[17,19]];const end=/Recoger/.test(e)?16:15;for(let h=8;h+2<=end;h++)r.push([h,h+2]);return r}
+const zh12=m=>{const h=Math.floor(m/60),mm=m%60,x=h>12?h-12:h;return x+':'+String(mm).padStart(2,'0')+' '+(h<12?'am':'pm')};
+function zslots(){const e=$z('zfe').value,r=[];if(/San Jos/.test(e))return[[1020,1140]];const[st,end]=/Recoger/.test(e)?[480,960]:[450,930];for(let m=st;m+120<=end;m+=60)r.push([m,m+120]);return r}
 function zmon(){const t=ztom();while(t.getDay()!==1)t.setDate(t.getDate()+1);return zymd(t)}
 let zcod=null;
 const zdisc=()=>zcod?zr2(ztotal()*zcod.porcentaje/100):0;
