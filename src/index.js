@@ -10,6 +10,12 @@ function eq(a, b) {
   let r = 0; for (let i = 0; i < x.length; i++) r |= x[i] ^ y[i]; return r === 0;
 }
 
+const normCode = c => (typeof c === 'string' ? c.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 24) : '');
+async function buscarCodigo(env, c) {
+  const code = normCode(c); if (!code) return null;
+  return await env.DB.prepare('SELECT codigo, nutriologo, porcentaje FROM codigos WHERE codigo = ?1 AND activo = 1').bind(code).first();
+}
+
 async function guardar(req, env) {
   const origin = req.headers.get('origin');
   if (origin && new URL(origin).host !== new URL(req.url).host) return J({ ok: false }, 403);
@@ -22,11 +28,15 @@ async function guardar(req, env) {
     n: str(p?.n, 80), pr: str(p?.pr, 30), g: num(p?.g), q: num(p?.q), u: str(p?.u, 20), sub: num(p?.sub)
   })).filter(p => p.n) : [];
   if (!nombre || !productos.length) return J({ ok: false }, 400);
-  await env.DB.prepare(`INSERT INTO pedidos (nombre, whatsapp, entrega, direccion, cuando, nutriologo, notas, productos, porciones, gramos, total, mensaje)
-    VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12)`).bind(
+  const cod = await buscarCodigo(env, d.codigo);
+  const bruto = productos.reduce((a, p) => a + (p.sub || 0), 0);
+  const descuento = cod ? Math.round(bruto * cod.porcentaje) / 100 : null;
+  await env.DB.prepare(`INSERT INTO pedidos (nombre, whatsapp, entrega, direccion, cuando, nutriologo, notas, productos, porciones, gramos, total, mensaje, codigo, descuento)
+    VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14)`).bind(
     nombre, str(d.whatsapp, 20), str(d.entrega, 60), str(d.direccion, 200), str(d.cuando, 120),
     str(d.nutriologo, 80), str(d.notas, 400), JSON.stringify(productos),
-    num(d.porciones), num(d.gramos), num(d.total), str(d.mensaje, 6000)
+    num(d.porciones), num(d.gramos), Math.round((bruto - (descuento || 0)) * 100) / 100, str(d.mensaje, 6000),
+    cod ? cod.codigo : null, descuento
   ).run();
   return J({ ok: true });
 }
@@ -34,9 +44,24 @@ async function guardar(req, env) {
 async function admin(req, env, url) {
   const k = url.searchParams.get('k') || '';
   if (!env.ADMIN_KEY || !eq(k, env.ADMIN_KEY)) return new Response('No autorizado', { status: 401 });
+  if (req.method === 'POST' && url.pathname === '/admin/codigos') {
+    const f = await req.formData();
+    const accion = f.get('accion'), code = normCode(f.get('codigo'));
+    if (accion === 'guardar') {
+      const nut = str(f.get('nutriologo'), 80), pct = Number(f.get('porcentaje'));
+      if (code && nut && pct > 0 && pct <= 50) await env.DB.prepare('INSERT INTO codigos (codigo, nutriologo, porcentaje, activo) VALUES (?1, ?2, ?3, 1) ON CONFLICT(codigo) DO UPDATE SET nutriologo = ?2, porcentaje = ?3').bind(code, nut, pct).run();
+    } else if (accion === 'activar' && code) {
+      await env.DB.prepare('UPDATE codigos SET activo = 1 - activo WHERE codigo = ?1').bind(code).run();
+    } else if (accion === 'borrar' && code) {
+      await env.DB.prepare('DELETE FROM codigos WHERE codigo = ?1').bind(code).run();
+    }
+    return Response.redirect(new URL('/admin?k=' + encodeURIComponent(k) + '#codigos', url).toString(), 303);
+  }
   const { results } = await env.DB.prepare('SELECT * FROM pedidos ORDER BY id DESC LIMIT 500').all();
+  const { results: codigos } = await env.DB.prepare(`SELECT c.*, COUNT(p.id) AS usos, COALESCE(SUM(p.total),0) AS vendido, COALESCE(SUM(p.descuento),0) AS descontado
+    FROM codigos c LEFT JOIN pedidos p ON p.codigo = c.codigo GROUP BY c.codigo ORDER BY c.creado DESC`).all();
   if (url.pathname === '/admin/pedidos.csv') {
-    const cols = ['id', 'creado', 'nombre', 'whatsapp', 'entrega', 'direccion', 'cuando', 'nutriologo', 'notas', 'productos', 'porciones', 'gramos', 'total'];
+    const cols = ['id', 'creado', 'nombre', 'whatsapp', 'entrega', 'direccion', 'cuando', 'nutriologo', 'codigo', 'descuento', 'notas', 'productos', 'porciones', 'gramos', 'total'];
     const cell = v => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
     const rows = results.map(r => cols.map(c => cell(c === 'productos' ? JSON.parse(r.productos).map(p => `${p.n}${p.pr ? ' (' + p.pr + ')' : ''}: ${p.u ? p.q + ' ' + p.u : p.q + ' x ' + p.g + ' g'}`).join(' | ') : r[c])).join(','));
     return new Response('\ufeff' + [cols.join(','), ...rows].join('\n'), { headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="pedidos-altos-origen.csv"', 'cache-control': 'no-store' } });
@@ -51,11 +76,29 @@ async function admin(req, env, url) {
 .k{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.k div{background:#fff;border-radius:14px;padding:12px 14px;flex:1;min-width:120px}.k b{display:block;font-size:24px}
 details{background:#fff;border-radius:14px;margin-bottom:10px;padding:12px 14px}summary{cursor:pointer;font-weight:700;list-style:none}summary small{font-weight:400;color:#6A6F69;display:block}
 pre{white-space:pre-wrap;font:13px/1.45 system-ui;background:#F4F1EA;padding:10px;border-radius:10px}a.w{display:inline-block;margin-top:6px;background:#18A058;color:#fff;padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:700}
-h2{font-size:16px;margin:18px 0 8px}table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:14px}td,th{padding:8px 10px;border-bottom:1px solid #eee;text-align:left}</style></head><body>
+h2{font-size:16px;margin:18px 0 8px}
+form.n{background:#fff;border-radius:14px;padding:14px;display:grid;gap:10px;grid-template-columns:1fr 1fr 90px auto;align-items:end}
+form.n label{display:grid;gap:4px;font-size:13px;color:#6A6F69}form.n input{font:16px system-ui;padding:10px;border:1px solid #ddd;border-radius:10px;min-width:0}
+@media(max-width:620px){form.n{grid-template-columns:1fr 1fr}}
+button{font:600 14px system-ui;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;background:#2C3B36;color:#fff}
+button.s{background:#eee;color:#24302A;padding:7px 10px}button.r{background:#fde8e6;color:#B3261E;padding:7px 10px}
+.cod{background:#fff;border-radius:14px;padding:12px 14px;margin-top:8px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.cod b{font-size:17px;letter-spacing:.04em}.cod .off{opacity:.5}.cod small{color:#6A6F69;display:block}
+.cod form{display:inline}.tag{display:inline-block;background:#E5F6EC;color:#0F7A42;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700}table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:14px}td,th{padding:8px 10px;border-bottom:1px solid #eee;text-align:left}</style></head><body>
 <header><h1>Pedidos Fácil Fit</h1><a href="/admin/pedidos.csv?k=${encodeURIComponent(k)}">Descargar en Excel (CSV)</a></header><main>
 <div class="k"><div><b>${results.length}</b>pedidos</div><div><b>${clientes.length}</b>clientes</div><div><b>${money(results.reduce((a, r) => a + (r.total || 0), 0))}</b>total aprox.</div></div>
+<h2 id="codigos">Códigos de descuento</h2>
+<form class="n" method="post" action="/admin/codigos?k=${encodeURIComponent(k)}"><input type="hidden" name="accion" value="guardar">
+<label>Código<input name="codigo" required maxlength="24" placeholder="ANA10" style="text-transform:uppercase"></label>
+<label>Nutriólogo<input name="nutriologo" required maxlength="80" placeholder="Lic. Ana López"></label>
+<label>% desc.<input name="porcentaje" type="number" min="1" max="50" step="0.5" required placeholder="10"></label>
+<button>Guardar</button></form>
+<p style="font-size:13px;color:#6A6F69;margin:6px 2px 0">Para cambiar el porcentaje o el nutriólogo de un código, vuelve a guardarlo con el mismo código.</p>
+${codigos.map(c => `<div class="cod"><div class="${c.activo ? '' : 'off'}"><b>${esc(c.codigo)}</b> <span class="tag">${esc(c.porcentaje)}%</span>${c.activo ? '' : ' <small style="display:inline">(pausado)</small>'}<small>${esc(c.nutriologo)} · ${c.usos} pedido${c.usos === 1 ? '' : 's'} · ${money(c.vendido)} vendido · ${money(c.descontado)} descontado</small></div>
+<div><form method="post" action="/admin/codigos?k=${encodeURIComponent(k)}"><input type="hidden" name="accion" value="activar"><input type="hidden" name="codigo" value="${esc(c.codigo)}"><button class="s">${c.activo ? 'Pausar' : 'Activar'}</button></form>
+<form method="post" action="/admin/codigos?k=${encodeURIComponent(k)}" onsubmit="return confirm('¿Borrar el código ${esc(c.codigo)}?')"><input type="hidden" name="accion" value="borrar"><input type="hidden" name="codigo" value="${esc(c.codigo)}"><button class="r">Borrar</button></form></div></div>`).join('') || '<p>Aún no hay códigos.</p>'}
 <h2>Últimos pedidos</h2>
-${results.map(r => `<details><summary>${esc(r.nombre)} · ${money(r.total)}<small>${esc(fecha(r.creado))} · ${esc(r.cuando || '')}</small></summary>
+${results.map(r => `<details><summary>${esc(r.nombre)} · ${money(r.total)}${r.codigo ? ' <span class="tag">' + esc(r.codigo) + '</span>' : ''}<small>${esc(fecha(r.creado))} · ${esc(r.cuando || '')}</small></summary>
 <p>${esc(r.entrega)}${r.direccion ? ' · ' + esc(r.direccion) : ''}${r.nutriologo ? '<br>Nutriólogo: ' + esc(r.nutriologo) : ''}</p><pre>${esc(r.mensaje)}</pre>
 ${r.whatsapp ? `<a class="w" href="https://wa.me/52${esc(r.whatsapp.replace(/\D/g, '').slice(-10))}" target="_blank" rel="noopener">Escribir a ${esc(r.whatsapp)}</a>` : ''}</details>`).join('') || '<p>Aún no hay pedidos.</p>'}
 <h2>Clientes</h2><table><tr><th>Cliente</th><th>Pedidos</th><th>Total</th><th>Último</th></tr>${clientes.map(c => `<tr><td>${esc(c.n)}<br><small>${esc(c.t || '')}</small></td><td>${c.c}</td><td>${money(c.total)}</td><td>${esc(fecha(c.ult))}</td></tr>`).join('')}</table>
@@ -67,6 +110,10 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     try {
+      if (url.pathname === '/api/codigo') {
+        const c = await buscarCodigo(env, url.searchParams.get('c'));
+        return c ? J({ ok: true, codigo: c.codigo, porcentaje: c.porcentaje, nutriologo: c.nutriologo }) : J({ ok: false }, 404);
+      }
       if (url.pathname === '/api/pedido') return req.method === 'POST' ? await guardar(req, env) : J({ ok: false }, 405);
       if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) return await admin(req, env, url);
     } catch (e) { return J({ ok: false }, 500); }
