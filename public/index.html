@@ -322,6 +322,17 @@ html[data-v=fit] .cbar,html[data-v=fit] .fab{display:none!important}
 #zfcm{margin:6px 0 0;font-size:13.5px;font-weight:600;min-height:0}
 #zfcm.ok{color:var(--zgd)}#zfcm.no{color:#B3261E}
 .zsdisc{display:flex;justify-content:space-between;font-weight:700;color:var(--zgd);font-size:15px;margin:-4px 0 6px}
+.zlab2{display:block;font-size:13px;font-weight:700;color:var(--zs);margin-bottom:8px}
+.zslots{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.zslots button{min-height:48px!important;padding:0 8px!important;font-size:14.5px!important;justify-content:center}
+.zslots button[aria-pressed=true]{background:var(--zg)!important;border-color:var(--zg)!important;color:#fff!important}
+#vFit .zinv input,#vFit .zinv select,#vFit .zinv .zslots button,#vFit input.zinv{border-color:#E5483B!important;background:#FFF5F4!important}
+#vFit .zinv.zchk{color:#B3261E!important}
+.zcfh{aspect-ratio:auto!important;height:min(26vh,230px)}
+#zadd{position:sticky;bottom:12px;z-index:3;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+#vFit #zadd:disabled{opacity:1;background:#F9CDBD;color:#fff;box-shadow:none}
+#zfcm:empty,#zfwn:empty,#zfeno:empty,#zferr:empty{display:none}
+.ztoast.top{bottom:auto;top:84px}
 .zfaq{margin:40px 0 0}
 #vFit .zfaq h3{font-size:clamp(26px,5vw,34px);margin-bottom:8px}
 .zfaq details{border-bottom:1px solid var(--zl)}
@@ -441,13 +452,13 @@ html[data-v=fit] .cbar,html[data-v=fit] .fab{display:none!important}
     <div class="zfm">
       <label for="zfn">Nombre<input id="zfn" autocomplete="name"></label>
       <label for="zft">WhatsApp<input id="zft" type="tel" inputmode="tel" autocomplete="tel" placeholder="10 dígitos"></label>
+      <label for="zfe">Entrega<select id="zfe"><option>Servicio a domicilio en Tepatitlán</option><option>Entrega en San José de Gracia</option><option>Recoger en tienda</option></select></label>
+      <p id="zfeno"></p>
+      <label for="zfd" id="zfdw">Dirección<input id="zfd" autocomplete="street-address" placeholder="Calle, número y colonia"></label>
       <label for="zfw">¿Cuándo lo quieres?<select id="zfw"><option value="lunes">Todos los lunes (pedido semanal)</option><option value="fecha">Entre semana, en la fecha que elija</option></select></label>
       <label for="zfdt" id="zfdtw" hidden>Fecha de entrega<input id="zfdt" type="date"></label>
       <p id="zfwn"></p>
-      <label for="zfh">Horario para recibir<select id="zfh"></select></label>
-      <label for="zfe">Entrega<select id="zfe"><option>Servicio a domicilio en Tepatitlán</option><option>Entrega en San José de Gracia</option><option>Recoger en tienda</option></select></label>
-      <p id="zfeno"></p>
-      <label for="zfd" id="zfdw">Dirección<input id="zfd" autocomplete="street-address"></label>
+      <div id="zfhw"><span class="zlab2">Horario para recibir</span><div class="zchips zslots" id="zfhc" role="group" aria-label="Horario para recibir"></div><select id="zfh" hidden aria-hidden="true"></select></div>
       <label for="zfnu">Nutriólogo (opcional)<input id="zfnu" placeholder="Nombre de tu nutriólogo"></label>
       <div class="zcode"><label for="zfc">Código de descuento (opcional)</label><div class="zcrow"><input id="zfc" autocapitalize="characters" autocomplete="off" maxlength="24" placeholder="Ej. ANA10"><button type="button" id="zfca">Aplicar</button></div><p id="zfcm" role="status"></p></div>
       <label for="zfo">Notas<textarea id="zfo" placeholder="Ej. cortes delgados, sin grasa"></textarea></label>
@@ -1217,16 +1228,17 @@ function ztom(){const t=new Date();t.setHours(0,0,0,0);t.setDate(t.getDate()+1);
 function zmin(){const t=ztom();while(t.getDay()===0||t.getDay()===6)t.setDate(t.getDate()+1);return t}
 const zh12=m=>{const h=Math.floor(m/60),mm=m%60,x=h>12?h-12:h;return x+':'+String(mm).padStart(2,'0')+' '+(h<12?'am':'pm')};
 function zslots(){const e=$z('zfe').value,r=[];if(/San Jos/.test(e))return[[1020,1140]];const[st,end]=/Recoger/.test(e)?[480,960]:[450,930];for(let m=st;m+120<=end;m+=60)r.push([m,m+120]);return r}
+const ZFEST=['01-01','12-25'];
 const zslotStart=()=>{const v=$z('zfh')&&$z('zfh').value;return v?+v.split('-')[0]:450};
 const zok24=(ymd,startMin)=>{const[y,m,d]=ymd.split('-').map(Number);return new Date(y,m-1,d,0,startMin).getTime()-Date.now()>=864e5};
-function zmon(){const t=ztom();while(t.getDay()!==1||!zok24(zymd(t),zslotStart()))t.setDate(t.getDate()+1);return zymd(t)}
+function zmon(){const t=ztom();while(t.getDay()!==1||ZFEST.includes(zymd(t).slice(5))||!zok24(zymd(t),zslotStart()))t.setDate(t.getDate()+1);return zymd(t)}
 let zcod=null;
 const zdisc=()=>zcod?zr2(ztotal()*zcod.porcentaje/100):0;
 const zpay=()=>zr2(ztotal()-zdisc());
 function zwhen(){const w=$z('zfw').value,h=$z('zfh').value;if(!h)return{ok:false,e:'Elige tu horario para recibir.'};const ht=$z('zfh').selectedOptions[0].textContent;
  if(w==='lunes')return{ok:true,t:'Pedido semanal, todos los lunes de '+ht+' (primera entrega: '+zfmtd(zmon())+')'};
  const v=$z('zfdt').value;if(!v)return{ok:false,e:'Elige la fecha de entrega.'};
- const[y,m,d]=v.split('-').map(Number),dw=new Date(y,m-1,d).getDay();if(dw===0||dw===6)return{ok:false,e:'Las entregas entre semana son de lunes a viernes.'};
+ const[y,m,d]=v.split('-').map(Number),dw=new Date(y,m-1,d).getDay();if(dw===0||dw===6)return{ok:false,e:'Las entregas entre semana son de lunes a viernes.'};if(ZFEST.includes(v.slice(5)))return{ok:false,e:'Ese día es festivo y no tenemos entregas. Elige otra fecha.'};
  if(v<zymd(zmin())||!zok24(v,+h.split('-')[0]))return{ok:false,e:'Pide con 24 horas de anticipación: para ese día y horario ya no alcanzamos. Elige otro horario o una fecha posterior.'};
  return{ok:true,t:'Entre semana, el '+zfmtd(v)+' de '+ht}}
 function zmsgtxt(){
@@ -1246,7 +1258,9 @@ function zsum(){
  const dd=zdisc();$z('zsdisc').hidden=!(dd>0);$z('zsdisc').innerHTML=dd>0?`<span>Código ${esc(zcod.codigo)} · ${zcod.porcentaje}%</span><span>-${money(dd)}</span>`:'';
  const w=$z('zfw').value;$z('zfdtw').hidden=w!=='fecha';$z('zfdt').min=zymd(zmin());
  $z('zfwn').textContent=w==='lunes'?'Recibe tu semana cada lunes. Primera entrega: '+zfmtd(zmon())+'.':'De lunes a viernes, con 24 horas de anticipación al horario que elijas. Primera fecha posible: '+zfmtd(zymd(zmin()))+'.';
- {const sel=$z('zfh'),prev=sel.value,sl=zslots(),html='<option value="">Elige un horario de 2 horas</option>'+sl.map(([a,b])=>`<option value="${a}-${b}">${zh12(a)} a ${zh12(b)}</option>`).join('');if(sel.dataset.k!==html){sel.innerHTML=html;sel.dataset.k=html;if(sl.some(([a,b])=>a+'-'+b===prev))sel.value=prev;if(sl.length===1)sel.value=sl[0].join('-')}}
+ {const sel=$z('zfh'),prev=sel.value,sl=zslots(),html='<option value="">Elige un horario de 2 horas</option>'+sl.map(([a,b])=>`<option value="${a}-${b}">${zh12(a)} a ${zh12(b)}</option>`).join('');if(sel.dataset.k!==html){sel.innerHTML=html;sel.dataset.k=html;if(sl.some(([a,b])=>a+'-'+b===prev))sel.value=prev;if(sl.length===1)sel.value=sl[0].join('-')}
+  if(!sel.value&&pf.h&&[...sel.options].some(o=>o.value===pf.h))sel.value=pf.h;
+  $z('zfhc').innerHTML=sl.map(([a,b])=>`<button type="button" data-zfh="${a}-${b}" aria-pressed="${sel.value===a+'-'+b}">${zh12(a).replace(':00','')} – ${zh12(b).replace(':00','')}</button>`).join('')}
  $z('zferr').textContent='';
  zfeno();$z('zwa').href='https://wa.me/523334049756?text='+encodeURIComponent(zmsgtxt());
 }
@@ -1260,7 +1274,7 @@ async function zapply(silent){
  }catch(e){zcod=null;m.className='no';m.textContent='No pudimos revisar el código. Intenta de nuevo.'}
  zsum();
 }
-function zprefill(){if(!$z('zfc').value&&pf.c){$z('zfc').value=pf.c;zapply(true)}[['zfn','n'],['zft','t'],['zfd','d'],['zfnu','nu']].forEach(([i,k])=>{if(!$z(i).value&&pf[k])$z(i).value=pf[k]});if(pf.e&&!zprefill.done)$z('zfe').value=pf.e;zprefill.done=1}
+function zprefill(){if(!$z('zfc').value&&pf.c){$z('zfc').value=pf.c;zapply(true)}if(!zprefill.done){if(pf.w)$z('zfw').value=pf.w;if(pf.pv)$z('zfpv').checked=true}[['zfn','n'],['zft','t'],['zfd','d'],['zfnu','nu']].forEach(([i,k])=>{if(!$z(i).value&&pf[k])$z(i).value=pf[k]});if(pf.e&&!zprefill.done)$z('zfe').value=pf.e;zprefill.done=1}
 function zpfrender(){
  $z('zpn').value=pf.n||'';$z('zpt').value=pf.t||'';$z('zpd').value=pf.d||'';$z('zpnu').value=pf.nu||'';if(pf.e)$z('zpe').value=pf.e;
  $z('zphist').innerHTML=hist.length?hist.map((h,i)=>{const P=h.lines.filter(l=>ZP[l.id]&&!ZP[l.id].u).reduce((a,l)=>a+l.q,0);return `<div class="zhi"><div><b>${new Date(h.at).toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'})}</b><small>${P} porciones · ${h.lines.length} productos${h.total?' · '+money(h.total):''}</small></div><button type="button" data-zh="${i}">Repetir</button></div>`}).join(''):'<p class="zraw" style="margin:0">Aún no tienes pedidos guardados.</p>';
@@ -1278,7 +1292,7 @@ if(new Date()>=new Date(2027,2,1))$z('zkt').textContent='Fácil Fit · Tu semana
 /* Hojas y avisos */
 let zprev=null;
 function zshow(id,on){const e=$z(id);if(on){zprev=document.activeElement;e.classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>e.querySelector('[data-zclose]')?.focus({preventScroll:true}),50)}else{e.classList.remove('open');if(!document.querySelector('.zsh.open'))document.body.style.overflow='';zprev?.focus?.({preventScroll:true})}}
-let ztt;function ztoast(t){const e=$z('ztoast');e.textContent=t;e.classList.add('on');clearTimeout(ztt);ztt=setTimeout(()=>e.classList.remove('on'),1800);zmi=(zmi+1)%ZMSG.length;zrot()}
+let ztt;function ztoast(t){const e=$z('ztoast');e.classList.toggle('top',!!document.querySelector('.zsh.open'));e.textContent=t;e.classList.add('on');clearTimeout(ztt);ztt=setTimeout(()=>e.classList.remove('on'),1800);zmi=(zmi+1)%ZMSG.length;zrot()}
 function zrot(){const e=$z('zmsg');e.style.opacity=0;setTimeout(()=>{e.textContent=ZMSG[zmi];e.style.opacity=1},reduce?0:300)}
 if(!reduce)setInterval(()=>{if(document.documentElement.dataset.v==='fit'&&!document.hidden){zmi=(zmi+1)%ZMSG.length;zrot()}},6000);
 
@@ -1297,6 +1311,7 @@ zf.addEventListener('click',e=>{
  if(D.zx){wk.splice(+D.zx,1);zsave();zrender(true);ztoast('Eliminado');return}
  if(b.id==='zbrev'){zprefill();zsum();zshow('zsm',true);return}
  if(b.id==='zclr'){if(!wk.length)return;wk=[];zsave();zrender();zshow('zsm',false);ztoast('Tu semana quedó vacía');return}
+ if(D.zfh){$z('zfh').value=D.zfh;$z('zfhw').classList.remove('zinv');zsum();return}
  if(b.id==='zfca'){zapply();return}
  if(D.zqg){$z('zg').value=D.zqg;zcalc();return}
  if(D.zex){zmerge(ZEX[+D.zex].l.map(([id,g,q,pr])=>({id,g,q,pr})));ztoast('Ejemplo agregado: ajústalo con Editar');$z('zs3').scrollIntoView({behavior:reduce?'auto':'smooth'});return}
@@ -1309,18 +1324,19 @@ zf.addEventListener('click',e=>{
 document.querySelectorAll('.zsh').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)zshow(s.id,false)}));
 addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.zsh.open').forEach(s=>zshow(s.id,false));if(e.key==='Enter'&&e.target.id==='zg'&&!$z('zadd').disabled){e.preventDefault();zadd()}});
 $z('zg').addEventListener('input',zcalc);
-['zfn','zft','zfe','zfd','zfo','zfnu','zfw','zfdt'].forEach(i=>$z(i).addEventListener('input',zsum));$z('zfc').addEventListener('input',()=>{if(zcod){zcod=null;$z('zfcm').textContent='';$z('zfcm').className='';zsum()}});$z('zfc').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();zapply()}});['zfw','zfdt','zfsv','zfe','zfh'].forEach(i=>$z(i).addEventListener('change',zsum));try{localStorage.removeItem('ao-fit-cb')}catch(e){}
+['zfn','zft','zfe','zfd','zfo','zfnu','zfw','zfdt'].forEach(i=>$z(i).addEventListener('input',()=>{const el=$z(i);el.classList.remove('zinv');el.closest('.zinv')?.classList.remove('zinv');zsum()}));$z('zfpv').addEventListener('change',()=>$z('zfpv').closest('label').classList.remove('zinv'));$z('zfc').addEventListener('input',()=>{if(zcod){zcod=null;$z('zfcm').textContent='';$z('zfcm').className='';zsum()}});$z('zfc').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();zapply()}});['zfw','zfdt','zfsv','zfe','zfh'].forEach(i=>$z(i).addEventListener('change',zsum));try{localStorage.removeItem('ao-fit-cb')}catch(e){}
 let zsending=0;
 $z('zwa').addEventListener('click',e=>{
  if(!wk.length){e.preventDefault();return}
  if(Date.now()-zsending<4000){e.preventDefault();return}
- const w=zwhen(),need=[];if(!w.ok)need.push(w.e);if(!$z('zfn').value.trim())need.push('Escribe tu nombre.');if(!$z('zfdw').hidden&&!$z('zfd').value.trim())need.push('Escribe tu dirección.');if(!$z('zfpv').checked)need.push('Acepta el aviso de privacidad.');{const ph=$z('zft').value.replace(/\D/g,'');if($z('zft').value.trim()&&ph.length!==10&&!(ph.length===12&&ph.startsWith('52')))need.push('Escribe tu WhatsApp a 10 dígitos.')}
- if(need.length){e.preventDefault();$z('zferr').textContent=need.join(' ');return}
+ const w=zwhen(),need=[],bad=[];if(!w.ok){need.push(w.e);bad.push(/horario/.test(w.e)?'zfhw':/fecha|lunes a viernes|festivo/.test(w.e)?'zfdtw':'zfhw')}if(!$z('zfn').value.trim()){need.push('Escribe tu nombre.');bad.push('zfn')}if(!$z('zfdw').hidden&&!$z('zfd').value.trim()){need.push('Escribe tu dirección.');bad.push('zfdw')}if(!$z('zfpv').checked){need.push('Acepta el aviso de privacidad.');bad.push('zfpv')}{const ph=$z('zft').value.replace(/\D/g,'');if($z('zft').value.trim()&&ph.length!==10&&!(ph.length===12&&ph.startsWith('52'))){need.push('Escribe tu WhatsApp a 10 dígitos.');bad.push('zft')}}
+ document.querySelectorAll('#zsm .zinv').forEach(x=>x.classList.remove('zinv'));
+ if(need.length){e.preventDefault();$z('zferr').textContent=need.join(' ');bad.forEach(id=>{const el=$z(id);(el.tagName==='INPUT'&&el.type==='checkbox'?el.closest('label'):el.tagName==='INPUT'?el:el).classList.add('zinv')});const f=$z(bad[0]);if(f){f.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});if(f.tagName==='INPUT'&&f.type!=='checkbox')setTimeout(()=>f.focus({preventScroll:true}),350)}return}
  zsum();zsending=Date.now();
  const lines=wk.map(l=>({...l})),save=$z('zfsv').checked,now=Date.now();
  zss('ao-fit-last',lines);
  try{const g=i=>$z(i).value.trim();const body=JSON.stringify({acepta:true,nombre:g('zfn'),whatsapp:g('zft'),entrega:$z('zfe').value,direccion:$z('zfdw').hidden?'':g('zfd'),cuando:w.t,nutriologo:g('zfnu'),notas:g('zfo'),productos:wk.map(l=>{const o=ZP[l.id];return{id:l.id,n:o.n,pr:l.pr||'',g:l.g||null,q:l.q,u:o.u?o.u[l.q===1?0:1]:'',sub:lsub(l)}}),porciones:zportions(),gramos:zgrams(),total:zpay(),codigo:zcod?zcod.codigo:'',mensaje:zmsgtxt()});fetch('/api/pedido',{method:'POST',headers:{'content-type':'application/json'},body,keepalive:true}).catch(()=>{})}catch(err){}
- if(save){pf={n:$z('zfn').value.trim(),t:$z('zft').value.trim(),d:$z('zfd').value.trim(),nu:$z('zfnu').value.trim(),e:$z('zfe').value,c:zcod?zcod.codigo:''};zss('ao-fit-profile',pf);hist.unshift({at:now,lines,total:zpay()});hist=hist.slice(0,8);zss('ao-fit-hist',hist)}
+ if(save){pf={n:$z('zfn').value.trim(),t:$z('zft').value.trim(),d:$z('zfd').value.trim(),nu:$z('zfnu').value.trim(),e:$z('zfe').value,c:zcod?zcod.codigo:'',w:$z('zfw').value,h:$z('zfh').value,pv:true};zss('ao-fit-profile',pf);hist.unshift({at:now,lines,total:zpay()});hist=hist.slice(0,8);zss('ao-fit-hist',hist)}
  setTimeout(()=>{zshow('zsm',false);zrender();ztoast(save?'Pedido enviado y guardado':'Pedido enviado')},300);
 });
 zrender();
