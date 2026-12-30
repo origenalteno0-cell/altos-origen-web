@@ -1,0 +1,159 @@
+{
+ "res:Bistec": {
+  "n": "Bistec",
+  "p": 210,
+  "u": null,
+  "cut": false,
+  "pres": [
+   "Bistec",
+   "Picado",
+   "Fajitas"
+  ]
+ },
+ "res:Bistec especial (sirloin)": {
+  "n": "Bistec especial (sirloin)",
+  "p": 225,
+  "u": null,
+  "cut": false,
+  "pres": [
+   "Bistec",
+   "Picado",
+   "Fajitas"
+  ]
+ },
+ "res:Molida de res magra": {
+  "n": "Molida de res magra",
+  "p": 210,
+  "u": null,
+  "cut": false,
+  "pres": null
+ },
+ "res:Cocido": {
+  "n": "Cocido",
+  "p": 180,
+  "u": null,
+  "cut": false,
+  "pres": null
+ },
+ "res:Arrachera marinada": {
+  "n": "Arrachera marinada",
+  "p": 225,
+  "u": null,
+  "cut": false,
+  "pres": [
+   "Entera",
+   "Picada",
+   "Fajitas"
+  ]
+ },
+ "res:Filete de res": {
+  "n": "Filete de res",
+  "p": 250,
+  "u": null,
+  "cut": true,
+  "pres": [
+   "Medallones",
+   "Entero",
+   "Picado"
+  ]
+ },
+ "res:Rib eye": {
+  "n": "Rib eye",
+  "p": 285,
+  "u": null,
+  "cut": true,
+  "pres": null
+ },
+ "res:New York": {
+  "n": "New York",
+  "p": 280,
+  "u": null,
+  "cut": true,
+  "pres": null
+ },
+ "res:Top sirloin": {
+  "n": "Top sirloin",
+  "p": 280,
+  "u": null,
+  "cut": true,
+  "pres": null
+ },
+ "res:Picaña": {
+  "n": "Picaña",
+  "p": 285,
+  "u": null,
+  "cut": true,
+  "pres": null
+ },
+ "pollo:Pechuga sin hueso": {
+  "n": "Pechuga sin hueso",
+  "p": 175,
+  "u": null,
+  "cut": false,
+  "pres": [
+   "Filete",
+   "Entera",
+   "Picada"
+  ]
+ },
+ "pollo:Pollo marinado estilo fajitas": {
+  "n": "Pollo marinado estilo fajitas",
+  "p": 190,
+  "u": null,
+  "cut": false,
+  "pres": null
+ },
+ "cerdo:Lomo de cerdo": {
+  "n": "Lomo de cerdo",
+  "p": 134,
+  "u": null,
+  "cut": false,
+  "pres": [
+   "Bisteces",
+   "Entero",
+   "Picado"
+  ]
+ },
+ "cerdo:Pierna de cerdo": {
+  "n": "Pierna de cerdo",
+  "p": 128,
+  "u": null,
+  "cut": false,
+  "pres": [
+   "Bisteces",
+   "Entera",
+   "Picada"
+  ]
+ },
+ "cerdo:Lomo adobado estilo pastor": {
+  "n": "Lomo adobado estilo pastor",
+  "p": null,
+  "u": null,
+  "cut": false,
+  "pres": [
+   "Bisteces",
+   "Picado"
+  ]
+ },
+ "cerdo:Molida mixta": {
+  "n": "Molida mixta",
+  "p": 174,
+  "u": null,
+  "cut": false,
+  "pres": null
+ },
+ "huevo:Huevo entero de libre pastoreo": {
+  "n": "Huevo entero de libre pastoreo",
+  "p": 60,
+  "u": "docena",
+  "cut": false,
+  "pres": null
+ },
+ "huevo:Huevo blanco": {
+  "n": "Huevo blanco",
+  "p": 45,
+  "u": "cono",
+  "cut": false,
+  "pres": null
+ }
+}

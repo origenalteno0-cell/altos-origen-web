@@ -403,7 +403,7 @@ html[data-v=fit] .cbar,html[data-v=fit] .fab{display:none!important}
   </div>
   <div class="zfaq">
     <h3 class="zh">Antes de pedir</h3>
-    <details><summary>¿Cuándo pedir?</summary><div><p>Pedido semanal para recibir <b>cada lunes</b>, o entre semana (lunes a viernes) pidiendo con <b>1 día de anticipación</b>.</p><p>Tú eliges un horario de 2 horas para recibir. Tepatitlán a domicilio: de 7:30 am a 3:30 pm. San José de Gracia: de 5:00 a 7:00 pm.</p></div></details>
+    <details><summary>¿Cuándo pedir?</summary><div><p>Pedido semanal para recibir <b>cada lunes</b>, o entre semana (lunes a viernes) pidiendo con <b>24 horas de anticipación</b> al horario que elijas.</p><p>Tú eliges un horario de 2 horas para recibir. Tepatitlán a domicilio: de 7:30 am a 3:30 pm. San José de Gracia: de 5:00 a 7:00 pm.</p></div></details>
     <details><summary>Empaque</summary><div><p>Porciones de <b>más de 250 g</b>: empacado individual al vacío.</p><p>Porciones de <b>250 g o menos</b>: bolsa regular.</p><p>Todos los gramajes son de producto crudo.</p></div></details>
     <details><summary>Pago y envío</summary><div><p>Transferencia o efectivo. En el local también aceptamos tarjeta con terminal.</p><p>Te confirmamos el total y el costo de envío por WhatsApp antes de preparar tu pedido.</p></div></details>
     <details><summary>Cómo conservar</summary><div><p>Refrigerador: res y cerdo, 3 a 5 días; pollo y molidas, 1 a 2 días.</p><p>Congelador: para mejor calidad, úsala dentro de 3 meses. Descongela en el refrigerador, nunca a temperatura ambiente.</p><p><a href="https://www.tiktok.com/@altos.origen/video/7715998756906224903" target="_blank" rel="noopener">¿Por qué cambia de color la carne al vacío? ›</a></p></div></details>
@@ -1217,7 +1217,9 @@ function ztom(){const t=new Date();t.setHours(0,0,0,0);t.setDate(t.getDate()+1);
 function zmin(){const t=ztom();while(t.getDay()===0||t.getDay()===6)t.setDate(t.getDate()+1);return t}
 const zh12=m=>{const h=Math.floor(m/60),mm=m%60,x=h>12?h-12:h;return x+':'+String(mm).padStart(2,'0')+' '+(h<12?'am':'pm')};
 function zslots(){const e=$z('zfe').value,r=[];if(/San Jos/.test(e))return[[1020,1140]];const[st,end]=/Recoger/.test(e)?[480,960]:[450,930];for(let m=st;m+120<=end;m+=60)r.push([m,m+120]);return r}
-function zmon(){const t=ztom();while(t.getDay()!==1)t.setDate(t.getDate()+1);return zymd(t)}
+const zslotStart=()=>{const v=$z('zfh')&&$z('zfh').value;return v?+v.split('-')[0]:450};
+const zok24=(ymd,startMin)=>{const[y,m,d]=ymd.split('-').map(Number);return new Date(y,m-1,d,0,startMin).getTime()-Date.now()>=864e5};
+function zmon(){const t=ztom();while(t.getDay()!==1||!zok24(zymd(t),zslotStart()))t.setDate(t.getDate()+1);return zymd(t)}
 let zcod=null;
 const zdisc=()=>zcod?zr2(ztotal()*zcod.porcentaje/100):0;
 const zpay=()=>zr2(ztotal()-zdisc());
@@ -1225,12 +1227,12 @@ function zwhen(){const w=$z('zfw').value,h=$z('zfh').value;if(!h)return{ok:false
  if(w==='lunes')return{ok:true,t:'Pedido semanal, todos los lunes de '+ht+' (primera entrega: '+zfmtd(zmon())+')'};
  const v=$z('zfdt').value;if(!v)return{ok:false,e:'Elige la fecha de entrega.'};
  const[y,m,d]=v.split('-').map(Number),dw=new Date(y,m-1,d).getDay();if(dw===0||dw===6)return{ok:false,e:'Las entregas entre semana son de lunes a viernes.'};
- if(v<zymd(zmin()))return{ok:false,e:'Pide con 1 día de anticipación: elige a partir del '+zfmtd(zymd(zmin()))+'.'};
+ if(v<zymd(zmin())||!zok24(v,+h.split('-')[0]))return{ok:false,e:'Pide con 24 horas de anticipación: para ese día y horario ya no alcanzamos. Elige otro horario o una fecha posterior.'};
  return{ok:true,t:'Entre semana, el '+zfmtd(v)+' de '+ht}}
 function zmsgtxt(){
  const g=i=>$z(i).value.trim();
  let t='Hola, quiero pedir mi semana Fácil Fit:\n\n';
- wk.forEach(l=>{const o=ZP[l.id];if(o.u){t+=`• ${o.n}\n   ${zuq(o,l.q)} · ${zmo(o.p)} c/u · Subtotal ${zmo(lsub(l))}\n`;return}t+=`• ${o.n}${l.pr?' ('+l.pr+')':''}\n   ${l.q} ${o.cut?(l.q===1?'pieza':'piezas'):(l.q===1?'porción':'porciones')} de ${l.g} g · ${zkg(l.g*l.q)} · ${zvac(l.g)?'Empacado individual al vacío':'Bolsa regular'}\n   ${lpp(l)==null?'Precio por confirmar':money(lpp(l))+' c/u · Subtotal '+money(lsub(l))}\n`});
+ wk.forEach(l=>{const o=ZP[l.id];if(o.u){t+=`• ${o.n}: ${zuq(o,l.q)} · ${zmo(lsub(l))}\n`;return}t+=`• ${o.n}${l.pr?' ('+l.pr+')':''}: ${l.q} × ${l.g} g · ${zvac(l.g)?'al vacío':'bolsa regular'} · ${lsub(l)==null?'precio por confirmar':money(lsub(l))}\n`});
  const G=zgrams();t+=`\nTotal: ${zcount()}${G?' · '+zkg(G):''} · ${money(ztotal())} (aprox.)${ztbd()?' + productos con precio por confirmar':''}\n`;
  const dd=zdisc();if(dd>0)t+=`Código ${zcod.codigo} (${zcod.porcentaje}% · ${zcod.nutriologo}): -${money(dd)}\nTotal con descuento: ${money(zpay())} (aprox.)\n`;
  if(G)t+='Gramajes en crudo.\n';if(wk.some(l=>ZP[l.id].cut))t+='Cortes en piezas de 250 a 350 g: el peso y el precio pueden variar.\n';
@@ -1243,7 +1245,7 @@ function zsum(){
  $z('zsn').textContent=zcount()+(zgrams()?' · '+zkg(zgrams()):'');$z('zstt').textContent=money(zpay())+(ztbd()?' + por confirmar':'');
  const dd=zdisc();$z('zsdisc').hidden=!(dd>0);$z('zsdisc').innerHTML=dd>0?`<span>Código ${esc(zcod.codigo)} · ${zcod.porcentaje}%</span><span>-${money(dd)}</span>`:'';
  const w=$z('zfw').value;$z('zfdtw').hidden=w!=='fecha';$z('zfdt').min=zymd(zmin());
- $z('zfwn').textContent=w==='lunes'?'Recibe tu semana cada lunes. Primera entrega: '+zfmtd(zmon())+'.':'De lunes a viernes, pidiendo con 1 día de anticipación. Primera fecha disponible: '+zfmtd(zymd(zmin()))+'.';
+ $z('zfwn').textContent=w==='lunes'?'Recibe tu semana cada lunes. Primera entrega: '+zfmtd(zmon())+'.':'De lunes a viernes, con 24 horas de anticipación al horario que elijas. Primera fecha posible: '+zfmtd(zymd(zmin()))+'.';
  {const sel=$z('zfh'),prev=sel.value,sl=zslots(),html='<option value="">Elige un horario de 2 horas</option>'+sl.map(([a,b])=>`<option value="${a}-${b}">${zh12(a)} a ${zh12(b)}</option>`).join('');if(sel.dataset.k!==html){sel.innerHTML=html;sel.dataset.k=html;if(sl.some(([a,b])=>a+'-'+b===prev))sel.value=prev;if(sl.length===1)sel.value=sl[0].join('-')}}
  $z('zferr').textContent='';
  zfeno();$z('zwa').href='https://wa.me/523334049756?text='+encodeURIComponent(zmsgtxt());
@@ -1252,7 +1254,7 @@ async function zapply(silent){
  const v=$z('zfc').value.trim().toUpperCase(),m=$z('zfcm');
  if(!v){zcod=null;m.textContent='';m.className='';zsum();return}
  m.className='';m.textContent='Revisando…';
- try{const r=await fetch('/api/codigo?c='+encodeURIComponent(v));const j=await r.json();
+ try{const r=await fetch('/api/codigo?c='+encodeURIComponent(v));if(r.status===429){zcod=null;m.className='no';m.textContent='Demasiados intentos. Espera un minuto y vuelve a intentar.';zsum();return}const j=await r.json();
   if(j.ok){zcod=j;m.className='ok';m.textContent=`✓ ${j.porcentaje}% de descuento · ${j.nutriologo}`;if(!$z('zfnu').value.trim())$z('zfnu').value=j.nutriologo}
   else{zcod=null;m.className='no';m.textContent='Ese código no es válido o ya no está activo.'}
  }catch(e){zcod=null;m.className='no';m.textContent='No pudimos revisar el código. Intenta de nuevo.'}
@@ -1308,14 +1310,16 @@ document.querySelectorAll('.zsh').forEach(s=>s.addEventListener('click',e=>{if(e
 addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.zsh.open').forEach(s=>zshow(s.id,false));if(e.key==='Enter'&&e.target.id==='zg'&&!$z('zadd').disabled){e.preventDefault();zadd()}});
 $z('zg').addEventListener('input',zcalc);
 ['zfn','zft','zfe','zfd','zfo','zfnu','zfw','zfdt'].forEach(i=>$z(i).addEventListener('input',zsum));$z('zfc').addEventListener('input',()=>{if(zcod){zcod=null;$z('zfcm').textContent='';$z('zfcm').className='';zsum()}});$z('zfc').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();zapply()}});['zfw','zfdt','zfsv','zfe','zfh'].forEach(i=>$z(i).addEventListener('change',zsum));try{localStorage.removeItem('ao-fit-cb')}catch(e){}
+let zsending=0;
 $z('zwa').addEventListener('click',e=>{
  if(!wk.length){e.preventDefault();return}
- const w=zwhen(),need=[];if(!w.ok)need.push(w.e);if(!$z('zfn').value.trim())need.push('Escribe tu nombre.');if(!$z('zfdw').hidden&&!$z('zfd').value.trim())need.push('Escribe tu dirección.');if(!$z('zfpv').checked)need.push('Acepta el aviso de privacidad.');
+ if(Date.now()-zsending<4000){e.preventDefault();return}
+ const w=zwhen(),need=[];if(!w.ok)need.push(w.e);if(!$z('zfn').value.trim())need.push('Escribe tu nombre.');if(!$z('zfdw').hidden&&!$z('zfd').value.trim())need.push('Escribe tu dirección.');if(!$z('zfpv').checked)need.push('Acepta el aviso de privacidad.');{const ph=$z('zft').value.replace(/\D/g,'');if($z('zft').value.trim()&&ph.length!==10&&!(ph.length===12&&ph.startsWith('52')))need.push('Escribe tu WhatsApp a 10 dígitos.')}
  if(need.length){e.preventDefault();$z('zferr').textContent=need.join(' ');return}
- zsum();
+ zsum();zsending=Date.now();
  const lines=wk.map(l=>({...l})),save=$z('zfsv').checked,now=Date.now();
  zss('ao-fit-last',lines);
- try{const g=i=>$z(i).value.trim();const body=JSON.stringify({acepta:true,nombre:g('zfn'),whatsapp:g('zft'),entrega:$z('zfe').value,direccion:$z('zfdw').hidden?'':g('zfd'),cuando:w.t,nutriologo:g('zfnu'),notas:g('zfo'),productos:wk.map(l=>{const o=ZP[l.id];return{n:o.n,pr:l.pr||'',g:l.g||null,q:l.q,u:o.u?o.u[l.q===1?0:1]:'',sub:lsub(l)}}),porciones:zportions(),gramos:zgrams(),total:zpay(),codigo:zcod?zcod.codigo:'',mensaje:zmsgtxt()});fetch('/api/pedido',{method:'POST',headers:{'content-type':'application/json'},body,keepalive:true}).catch(()=>{})}catch(err){}
+ try{const g=i=>$z(i).value.trim();const body=JSON.stringify({acepta:true,nombre:g('zfn'),whatsapp:g('zft'),entrega:$z('zfe').value,direccion:$z('zfdw').hidden?'':g('zfd'),cuando:w.t,nutriologo:g('zfnu'),notas:g('zfo'),productos:wk.map(l=>{const o=ZP[l.id];return{id:l.id,n:o.n,pr:l.pr||'',g:l.g||null,q:l.q,u:o.u?o.u[l.q===1?0:1]:'',sub:lsub(l)}}),porciones:zportions(),gramos:zgrams(),total:zpay(),codigo:zcod?zcod.codigo:'',mensaje:zmsgtxt()});fetch('/api/pedido',{method:'POST',headers:{'content-type':'application/json'},body,keepalive:true}).catch(()=>{})}catch(err){}
  if(save){pf={n:$z('zfn').value.trim(),t:$z('zft').value.trim(),d:$z('zfd').value.trim(),nu:$z('zfnu').value.trim(),e:$z('zfe').value,c:zcod?zcod.codigo:''};zss('ao-fit-profile',pf);hist.unshift({at:now,lines,total:zpay()});hist=hist.slice(0,8);zss('ao-fit-hist',hist)}
  setTimeout(()=>{zshow('zsm',false);zrender();ztoast(save?'Pedido enviado y guardado':'Pedido enviado')},300);
 });
